@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>결정론적 질량 산출 기반 PAVAS 오디오 생성 개선 연구</title>
-  <meta name="description" content="3D 기하/광학 물성 기반 물리 추출 엔진 및 Phy-Adapter 통합 파이프라인 최종 발표 자료">
+  <title>물리 수식·다변수 텐서 기반 PAVAS 오디오 생성 고도화</title>
+  <meta name="description" content="VLM 텍스트 추측과 QN을 대체하는 근거 기반 질량 추론 전처리 및 질량 물리 엔진 어댑터 파이프라인 최종 발표 자료">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..700,0,0..100&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@
   <header class="deck-chrome">
     <div class="deck-identity">
       <span class="deck-brand">AIONE+</span>
-      <span class="deck-tag">컴퓨터공학과 최종 연구발표</span>
+      <span class="deck-tag">Vision-Up 최종 연구발표 · 근거 기반 물리 사운드 생성 시스템</span>
     </div>
     <div class="deck-controls">
       <button type="button" class="btn-ctrl" id="btn-prev" aria-label="이전 슬라이드">이전</button>
@@ -147,8 +147,8 @@
       <section class="slide active ticks" id="slide-1" role="region" aria-roledescription="slide" aria-label="표지" aria-hidden="false">
         <div class="hero-slide-inner">
           <div class="hero-super">Vision-Up 최종 발표 / 2026</div>
-          <h1 class="hero-main-title">결정론적 질량 산출 기반<br>PAVAS 오디오 생성 개선</h1>
-          <p class="hero-sub-title">3D 기하/광학 물성 기반 물리 추출 엔진 및 Phy-Adapter 통합 파이프라인</p>
+          <h1 class="hero-main-title">물리 수식·다변수 텐서 기반<br>PAVAS 오디오 생성 고도화</h1>
+          <p class="hero-sub-title">VLM 텍스트 추측 및 QN을 대체하는 근거 기반 물리 추출 전처리와 질량 물리 엔진 어댑터 파이프라인</p>
           <div class="hero-meta-block">
             <div class="hero-meta-row">
               <div>
@@ -174,12 +174,12 @@
             </div>
             <div class="hero-meta-tech">
               <div class="meta-col-title">핵심 기술</div>
-              <div class="meta-col-val">CUT3R 3D 기하 적분 / 유효 밀도 / DiT 잔차 변조</div>
+              <div class="meta-col-val">물리 수식 기반 질량 추론 · 은닉 충실도(0.5) · 다변수 물리 텐서 · QN 제거 및 질량 물리 엔진 어댑터</div>
             </div>
           </div>
         </div>
         <div class="slide-footer-meta">
-          <span>AIONE+ 컴퓨터공학과</span>
+          <span>AIONE+ 컴퓨터공학과 · 근거 기반 물리 사운드 생성 시스템</span>
           <span>Slide 1 of 12</span>
         </div>
       </section>
@@ -188,448 +188,643 @@
       <section class="slide ticks" id="slide-2" role="region" aria-roledescription="slide" aria-label="연구 배경 및 문제 정의" aria-hidden="true">
         <div class="slide-header">
           <h2 class="slide-title">연구 배경 및 문제 정의</h2>
-          <p class="slide-subtitle">기존 Video-to-Audio 모델 및 선행 연구 PAVAS의 물리적 한계점 분석</p>
+          <p class="slide-subtitle">기존 V2A 및 선행 연구 PAVAS(VLM 텍스트 추측 + QN + 2개 스칼라)의 한계와 미비점 분석</p>
         </div>
         <div class="slide-body">
           <div class="grid-2col">
             <div class="panel">
-              <h3 class="panel-title">기존 Video-to-Audio (MMAudio) 한계</h3>
-              <p class="panel-desc">영상 프레임의 2D 픽셀 모션에만 의존하여 사운드를 합성합니다. 충돌 순간 물체의 실제 질량감(Inertia)과 재질에 따른 고유 음향 차이를 반영하지 못합니다.</p>
+              <h3 class="panel-title">기존 Video-to-Audio (MMAudio)의 한계</h3>
+              <p class="panel-desc">영상 프레임의 2D 픽셀 움직임에만 의존해 사운드를 생성하므로, 충돌 순간 물체의 실제 관성(질량)과 재질별 음향 차이를 반영하지 못합니다.</p>
               <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule);">
                 <div class="metric-item">
-                  <span class="metric-name">물리적 질량 반영</span>
-                  <span class="metric-num">미반영 (2D 픽셀 의존)</span>
+                  <span class="metric-name">물리적 질량·관성 반영</span>
+                  <span class="metric-num">미반영 (2D 픽셀 모션 의존)</span>
                 </div>
                 <div class="metric-item">
-                  <span class="metric-name">재질별 음향 특성</span>
-                  <span class="metric-num">표면 텍스처로 단순 추론</span>
+                  <span class="metric-name">재질별 고유 음향 특성</span>
+                  <span class="metric-num">표면 외형 기반 모호한 추론</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-name">사운드 물리 정합성</span>
+                  <span class="metric-num">고중량·경량 충돌음 구분 미흡</span>
                 </div>
               </div>
             </div>
 
             <div class="panel">
-              <h3 class="panel-title">선행 연구 PAVAS (CVPR 2026)의 2대 결함</h3>
-              <p class="panel-desc">물리 파라미터(질량 m, 속도 v)를 주입하는 Phy-Adapter를 제안했으나 질량 추출 과정에서 치명적 한계가 존재합니다.</p>
-              <div style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+              <h3 class="panel-title">선행 연구 PAVAS (CVPR 2026)의 3대 한계 및 미비점</h3>
+              <p class="panel-desc">물리 조건 어댑터를 도입했으나 추론 방식과 구조 설계에 명확한 개선 여지가 존재합니다.</p>
+              <div style="margin-top: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs);">
                 <div class="panel-accent" style="padding: var(--space-sm); border-radius: var(--radius-card);">
-                  <strong>1. VLM 텍스트 상식 질의 의존:</strong> Qwen2.5-VL 질의 방식으로 쇠구슬과 유리구슬(밀도 3.1배 차이) 또는 속이 빈 캔의 질량을 심각하게 오판함.
+                  <strong>1. 확률적 VLM 텍스트 추측(Guesswork) 의존:</strong> Qwen2.5-VL 상식 질의로 인해 외형이 유사한 쇠구슬·유리구슬(밀도 3.14배 차이)이나 속 빈 캔의 질량을 오판합니다.
                 </div>
                 <div class="panel-accent" style="padding: var(--space-sm); border-radius: var(--radius-card);">
-                  <strong>2. 3D 점군 부피 정보 폐기:</strong> CUT3R 3D 점군을 복원해 속도(v) 궤적만 추출하고, 정작 체적(V) 정보는 계산하지 않고 폐기함.
+                  <strong>2. QN 기반 모듈 및 2개 스칼라 변수(m, v) 주입 제약:</strong> QN 구조와 단순 스칼라 2개만 주입해 체적·밀도·내부 충실도 등 다차원 물리 맥락 전달에 한계가 있습니다.
+                </div>
+                <div class="panel-accent" style="padding: var(--space-sm); border-radius: var(--radius-card);">
+                  <strong>3. 3D 점군 체적(V) 정보 미활용:</strong> 속도(v) 계산용 CUT3R 3D 점군을 복원하고도 입체 부피(V)는 산출하지 않고 폐기합니다.
                 </div>
               </div>
             </div>
           </div>
         </div>
         <div class="slide-footer-meta">
-          <span>문제 정의: VLM 질량 환각 및 3D 기하 정보 미활용</span>
+          <span>문제 정의: 감각적 VLM 추측과 QN·2스칼라 구조의 미비점 규명</span>
           <span>Slide 2 of 12</span>
         </div>
       </section>
 
-      <!-- Slide 3: 기존 PAVAS vs 제안 연구 비교 -->
-      <section class="slide ticks" id="slide-3" role="region" aria-roledescription="slide" aria-label="기존 PAVAS vs 제안 연구 비교" aria-hidden="true">
+      <!-- Slide 3: 기존 PAVAS vs 제안 시스템 비교 -->
+      <section class="slide ticks" id="slide-3" role="region" aria-roledescription="slide" aria-label="기존 PAVAS vs 제안 시스템 비교" aria-hidden="true">
         <div class="slide-header">
-          <h2 class="slide-title">기존 PAVAS 대비 제안 연구 차별점</h2>
-          <p class="slide-subtitle">블랙박스 텍스트 추측 체계에서 관측 기반 결정론적 연산 체계로의 전환</p>
+          <h2 class="slide-title">기존 PAVAS vs 제안 시스템 패러다임 비교</h2>
+          <p class="slide-subtitle">확률적 텍스트 추측에서 물리 수식·다변수 물리 텐서·질량 물리 엔진 어댑터 기반 근거 예측으로 전환</p>
         </div>
         <div class="slide-body">
           <table class="v-table">
             <thead>
               <tr>
                 <th style="width: 20%;">비교 축</th>
-                <th style="width: 40%;">선행 연구 (PAVAS CVPR 2026)</th>
-                <th class="highlight-head" style="width: 40%;">제안 연구 (본 과제)</th>
+                <th style="width: 39%;">선행 연구 PAVAS (기존 구조)</th>
+                <th class="highlight-head" style="width: 41%;">제안 시스템 (고도화 구조)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>질량 산출 방식</strong></td>
-                <td>VLM 블랙박스 텍스트 추측 (비결정론적)</td>
-                <td class="highlight">물리 지배 방정식(m = α × ρ_eff × V) 연산</td>
+                <td><strong>질량 추론 패러다임</strong></td>
+                <td>VLM(Qwen2.5-VL)의 감각적·확률적 텍스트 추측(Guesswork)</td>
+                <td class="highlight">관측·수식 기반 정량 산출 (m = α · ρ_eff · V)</td>
               </tr>
               <tr>
-                <td><strong>3D 기하 활용</strong></td>
-                <td>3D 중심점 이동 궤적만 추출 (부피 정보 폐기)</td>
-                <td class="highlight">CUT3R 점군 전체 Convex Hull 입체 체적 적분</td>
+                <td><strong>어댑터 및 모듈 구조</strong></td>
+                <td>기존 QN 기반 모듈 및 단일 어댑터 조건 주입</td>
+                <td class="highlight">QN 제거 + 설계된 질량 물리 엔진 어댑터 적용</td>
               </tr>
               <tr>
-                <td><strong>내부 구조 반영</strong></td>
-                <td>속 빈 용기를 고체로 오인해 과대평가</td>
-                <td class="highlight">내부 충실도(α) 및 박막 껍질(S × t) 모델 보정</td>
+                <td><strong>물리 입력 표현</strong></td>
+                <td>단순 2개 스칼라 변수(질량 m, 속도 v) 주입</td>
+                <td class="highlight">다변수 물리 텐서([V, ρ_eff, α, m, v] 정규화 임베딩)</td>
               </tr>
               <tr>
-                <td><strong>설명 가능성</strong></td>
-                <td>불투명한 언어 모델 출력 (검증 불가)</td>
-                <td class="highlight">기하/광학 관측 수치 기반 역산 및 오차 검증 가능</td>
+                <td><strong>내부 충실도 처리</strong></td>
+                <td>속 빈 용기를 고체로 오판하거나 가변 추측 편향 발생</td>
+                <td class="highlight">고정값 전략 + 은닉 충실도 0.5 설정(신뢰성·안정성 확보)</td>
+              </tr>
+              <tr>
+                <td><strong>3D 기하 &amp; 근거성</strong></td>
+                <td>중심점 궤적만 추출(부피 폐기) · 블랙박스 출력</td>
+                <td class="highlight">CUT3R 점군 체적 적분 · 물리 수식 역산 검증 가능</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="slide-footer-meta">
-          <span>차별점: 기하 적분 체적과 광학 밀도를 결합한 결정론적 수식화</span>
+          <span>핵심 논리: VLM 추측·QN·2스칼라 → 물리 수식·다변수 텐서·질량 물리 엔진 어댑터</span>
           <span>Slide 3 of 12</span>
         </div>
       </section>
 
-      <!-- Slide 4: 전체 연구 추진 로드맵 -->
-      <section class="slide ticks" id="slide-4" role="region" aria-roledescription="slide" aria-label="전체 연구 추진 로드맵" aria-hidden="true">
+      <!-- Slide 4: 전체 연구 추진 로드맵 및 학습 환경 -->
+      <section class="slide ticks" id="slide-4" role="region" aria-roledescription="slide" aria-label="전체 연구 추진 로드맵 및 학습 환경" aria-hidden="true">
         <div class="slide-header">
-          <h2 class="slide-title">전체 연구 추진 로드맵</h2>
-          <p class="slide-subtitle">4단계 유기적 파이프라인: 아키텍처 재구현부터 엔진 구축 및 통합 검증까지</p>
+          <h2 class="slide-title">전체 연구 추진 로드맵 및 실험·학습 환경</h2>
+          <p class="slide-subtitle">4단계 고도화 로드맵과 제한된 하드웨어 자원에서의 최적화 구현 역량</p>
         </div>
         <div class="slide-body">
-          <div class="pipeline-track">
+          <div class="pipeline-track" style="margin-bottom: var(--space-lg);">
             <div class="step-node">
-              <h3 class="step-title">Phase 1. PAVAS 자체 재구현</h3>
-              <p class="step-text">비공개 공식 코드 극복을 위해 MMAudio DiT 백본 역분석 및 경량 Phy-Adapter 모듈 자체 재구현 완료</p>
+              <h3 class="step-title">Phase 1. PAVAS 모방 &amp; 경량화</h3>
+              <p class="step-text">MMAudio DiT 역분석, QN 제거 및 데이터 축소 환경 모방 모델 <span class="placeholder-token">[a]%</span> 구현 완료</p>
             </div>
             <div class="step-node">
-              <h3 class="step-title">Phase 2. 결정론 질량 엔진 구축</h3>
-              <p class="step-text">CUT3R 3D 점군 체적 적분, ViT 기반 표면 재질 유효 밀도 매핑, 내부 충실도 계수 보정 수식화</p>
+              <h3 class="step-title">Phase 2. 근거 기반 질량 엔진</h3>
+              <p class="step-text">선행연구 수식 정립, 3D 체적·광학 유효 밀도·은닉 충실도(0.5) 보정 체계 구축</p>
             </div>
             <div class="step-node">
-              <h3 class="step-title">Phase 3. 물리 어댑터 통합</h3>
-              <p class="step-text">산출 질량의 로그 압축 및 Z-Score 정규화 후 동결된 DiT 백본에 잔차 변조 주입 및 파인튜닝</p>
+              <h3 class="step-title">Phase 3. 전처리 &amp; 어댑터 통합</h3>
+              <p class="step-text">다변수 물리 텐서 정규화 및 질량 물리 엔진 어댑터 잔차 변조 통합 학습</p>
             </div>
             <div class="step-node">
-              <h3 class="step-title">Phase 4. 성능 검증 및 평가</h3>
-              <p class="step-text">대조군 테스트셋 기반 질량 추정 오차(MAPE) 및 음향 정량 지표(Bass, APCC, FAD) 비교 평가</p>
+              <h3 class="step-title">Phase 4. 이원 검증 &amp; 경량 확장</h3>
+              <p class="step-text">정량 수치 + 실제 시연 병행 검증 및 모바일 등 리소스 제한 환경 활용성 확보</p>
+            </div>
+          </div>
+
+          <div class="panel panel-accent" style="padding: var(--space-md) var(--space-lg);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: 8px;">
+              <h3 class="panel-title" style="margin-bottom: 0;">실험 및 학습 하드웨어 환경 (제한된 자원 내 구현 역량)</h3>
+              <span class="badge-pill">백본 동결(Freeze) + 경량 어댑터 학습</span>
+            </div>
+            <div class="grid-3col">
+              <div class="metric-item" style="border-bottom: 0; padding-bottom: 0;">
+                <span class="metric-name">GPU / VRAM 사양</span>
+                <span class="metric-num"><span class="placeholder-token">[장비 사양 입력: GPU / VRAM]</span></span>
+              </div>
+              <div class="metric-item" style="border-bottom: 0; padding-bottom: 0;">
+                <span class="metric-name">연산·스토리지 환경</span>
+                <span class="metric-num"><span class="placeholder-token">[장비 사양 입력: CPU / RAM / Disk]</span></span>
+              </div>
+              <div class="metric-item" style="border-bottom: 0; padding-bottom: 0;">
+                <span class="metric-name">데이터 축소 모방 진척도</span>
+                <span class="metric-num"><span class="placeholder-token">[a]% (예: 80%)</span> 구현 완료</span>
+              </div>
             </div>
           </div>
         </div>
         <div class="slide-footer-meta">
-          <span>추진 일정: 4개 세부 단계 모두 성공적 구현 및 검증 완료</span>
+          <span>자원 최적화: 제한된 GPU·스토리지 환경에서 모방 모델 [a]% 구현 및 어댑터 통합 완료</span>
           <span>Slide 4 of 12</span>
         </div>
       </section>
 
-      <!-- Slide 5: 연구 성과 ①: PAVAS 아키텍처 자체 재구현 -->
-      <section class="slide ticks" id="slide-5" role="region" aria-roledescription="slide" aria-label="연구 성과: PAVAS 아키텍처 자체 재구현" aria-hidden="true">
+      <!-- Slide 5: 연구 성과 ①: PAVAS 모방 구현, QN 제거 및 경량화 활용성 -->
+      <section class="slide ticks" id="slide-5" role="region" aria-roledescription="slide" aria-label="연구 성과: PAVAS 모방 구현 및 경량화 활용성" aria-hidden="true">
         <div class="slide-header">
-          <h2 class="slide-title">연구 성과: PAVAS 아키텍처 자체 재구현</h2>
-          <p class="slide-subtitle">하드웨어 제약 극복을 위한 축소 모델 구현 및 Vision-UP 데이터 10% 학습 검증</p>
+          <h2 class="slide-title">연구 성과 ①: PAVAS 모방 구현 · QN 제거 · 경량화 활용성</h2>
+          <p class="slide-subtitle">데이터 축소 환경에서의 [a]% 구현 완료와 모바일·저자원 실사용 환경 확장</p>
         </div>
         <div class="slide-body">
           <div class="grid-3col">
-            <div class="panel">
-              <h3 class="panel-title">하드웨어 제약 극복 축소 모델</h3>
-              <p class="panel-desc">자체 재구현을 진행하며 하드웨어(저장공간 및 그래픽카드) 차이 이슈로 인해, 가용 환경에 최적화된 <strong><abbr title="PAVAS">PAVAS</abbr> 모델 축소 모델</strong>로 구현했습니다.</p>
+            <div class="panel panel-accent">
+              <div class="badge-pill" style="margin-bottom: var(--space-xs);">데이터 축소 환경 성과</div>
+              <h3 class="panel-title">모방 모델 <span class="placeholder-token">[a]%</span> 구현 완료</h3>
+              <p class="panel-desc">비공개 공식 코드와 <span class="placeholder-token">[장비 사양 입력]</span> 환경 제약 하에, 데이터 축소 조건에서도 핵심 PAVAS 아키텍처 모방(재구현)을 <strong><span class="placeholder-token">[a]% (예: 80%)</span></strong> 수준까지 완료하고 정상 디코딩 파이프라인을 검증했습니다.</p>
             </div>
             <div class="panel">
-              <h3 class="panel-title">Vision-UP 데이터 10% 학습 성공</h3>
-              <p class="panel-desc">Vision-UP 기간 내 데이터를 모델 학습에 활용하여 <strong>약 10% 정도의 학습</strong>을 수행하였으며, 이를 통해 핵심 아키텍처 재구현을 성공적으로 완료했습니다.</p>
+              <div class="badge-muted" style="margin-bottom: var(--space-xs);">구조적 경량화 개선</div>
+              <h3 class="panel-title">QN 제거 및 물리 엔진 어댑터</h3>
+              <p class="panel-desc">기존 PAVAS의 <strong>QN 기반 추론 모듈을 제거</strong>하고 직접 설계한 <strong>질량 물리 엔진 어댑터(Mass Physics Engine Adapter)</strong>로 대체하여, 구조적 복잡도를 낮추고 물리-음향 정합 전달력을 높였습니다.</p>
             </div>
             <div class="panel">
-              <h3 class="panel-title">경량 Phy-Adapter 잔차 변조</h3>
-              <p class="panel-desc">축소 모델 환경에서도 물리 파라미터(질량 m, 속도 v)를 DiT 각 블록에 잔차 변조(Residual Modulation) 형태로 주입하여 파형 왜곡 없는 정상 합성을 검증했습니다.</p>
+              <div class="badge-pill" style="margin-bottom: var(--space-xs);">실사용 확장성</div>
+              <h3 class="panel-title">모바일 등 경량 환경 활용성</h3>
+              <p class="panel-desc">거대 DiT 백본을 동결(Freeze)한 채 경량 어댑터와 수식 기반 전처리만 구동하므로, <strong>모바일 온디바이스·엣지 XR·저사양 PC</strong> 등 리소스가 제한된 실사용 환경에서도 높은 실용성을 제공합니다.</p>
             </div>
           </div>
         </div>
         <div class="slide-footer-meta">
-          <span>성과: 하드웨어(저장공간/GPU) 제약 극복 · PAVAS 축소 모델 구현 및 Vision-UP 10% 학습 성공</span>
+          <span>구조 개선: QN 제거 · 데이터 축소 모방 [a]% 완료 · 모바일/저자원 환경 확장 가능</span>
           <span>Slide 5 of 12</span>
         </div>
       </section>
 
-      <!-- Slide 6: 연구 성과 ②: 결정론적 질량 산출 엔진 -->
-      <section class="slide ticks" id="slide-6" role="region" aria-roledescription="slide" aria-label="연구 성과: 결정론적 질량 산출 엔진" aria-hidden="true">
+      <!-- Slide 6: 아키텍처 전환 및 PAVAS 모방 후 전처리 파이프라인 시각화 -->
+      <section class="slide ticks" id="slide-6" role="region" aria-roledescription="slide" aria-label="PAVAS 모방 후 전처리 파이프라인 및 어댑터 구조 시각화" aria-hidden="true">
         <div class="slide-header">
-          <h2 class="slide-title">연구 성과: 결정론적 질량 산출 엔진</h2>
-          <p class="slide-subtitle">3D 기하 적분 및 광학 물성 기반의 지배 방정식 정립</p>
+          <h2 class="slide-title">PAVAS 모방 후 전처리 파이프라인 및 어댑터 아키텍처</h2>
+          <p class="slide-subtitle">기존 QN·2스칼라 구조를 제거하고 다변수 물리 텐서 전처리와 질량 물리 엔진 어댑터로 고도화</p>
         </div>
         <div class="slide-body">
-          <div class="formula-banner">
-            <div class="formula-main">m = α × ρ_eff × V</div>
-            <div class="formula-expl">결정론적 질량 산출 지배 방정식: 체적, 유효 밀도, 내부 충실도의 물리적 결합</div>
-          </div>
+          <div class="diagram-frame">
+            <svg viewBox="0 0 1120 420" width="100%" height="395" role="img" aria-label="기존 PAVAS와 제안 전처리 파이프라인 및 질량 물리 엔진 어댑터 비교 플로우차트" style="overflow: visible;">
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c8594" />
+                </marker>
+                <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#5ce68a" />
+                </marker>
+              </defs>
 
-          <div class="grid-3col">
-            <div class="panel">
-              <h3 class="panel-title">체적 V (m³)</h3>
-              <p class="panel-desc">CUT3R 3D 점군을 볼록 껍질(Convex Hull) 알고리즘으로 적분하여 원근 왜곡 없이 객체의 입체 부피를 정밀 계산합니다.</p>
-            </div>
-            <div class="panel">
-              <h3 class="panel-title">유효 밀도 ρ_eff (kg/m³)</h3>
-              <p class="panel-desc">비전문 비전 재질 분류기 확률 분포와 표준 물리 밀도의 가중합으로 계산된 표면 물성 기대치 밀도입니다.</p>
-            </div>
-            <div class="panel">
-              <h3 class="panel-title">내부 충실도 α (0 ~ 1.0)</h3>
-              <p class="panel-desc">꽉 찬 고체와 속이 빈 캔/용기 구조를 구분하여 부피 전체가 꽉 찼다고 가정하는 오류를 보정하는 계수입니다.</p>
-            </div>
-          </div>
-        </div>
-        <div class="slide-footer-meta">
-          <span>수식 체계: 기하 적분과 표면 광학 물성 및 내부 구조의 3인자 결합</span>
-          <span>Slide 6 of 12</span>
-        </div>
-      </section>
+              <!-- Top Strip: Legacy PAVAS -->
+              <rect x="8" y="8" width="1104" height="82" rx="6" fill="#181c22" stroke="#363d49" stroke-dasharray="5 4" />
+              <text x="24" y="30" fill="#e08078" font-size="13" font-weight="700">기존 PAVAS (한계: 확률적 추측 + QN + 2스칼라)</text>
 
-      <!-- Slide 7: 세부 기법 ①: 3D 체적 적분 및 내부 충실도 보정 -->
-      <section class="slide ticks" id="slide-7" role="region" aria-roledescription="slide" aria-label="세부 기법: 3D 체적 적분 및 내부 충실도 보정" aria-hidden="true">
-        <div class="slide-header">
-          <h2 class="slide-title">세부 기법: 3D 체적 적분 및 충실도 보정</h2>
-          <p class="slide-subtitle">원근 왜곡 제거 메쉬 적분과 3계층 내부 충실도 분기 알고리즘</p>
-        </div>
-        <div class="slide-body">
-          <div class="grid-2col">
-            <div class="panel">
-              <h3 class="panel-title">3D 체적 적분 파이프라인</h3>
-              <p class="panel-desc">단안 비디오의 시각적 한계를 3D 공간 복원으로 극복합니다.</p>
-              <div style="margin-top: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs);">
-                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
-                  <strong>SAM 2 세그멘테이션:</strong> 객체 픽셀 마스크 정밀 분리
-                </div>
-                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
-                  <strong>CUT3R 점군 역투영:</strong> 카메라 좌표계 3D 점군 복원
-                </div>
-                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
-                  <strong>Open3D Convex Hull 적분:</strong> 삼각 메쉬 폐곡면 체적 V 계산
-                </div>
-              </div>
-            </div>
+              <rect x="24" y="42" width="150" height="36" rx="5" fill="#12151a" stroke="#3a414e" />
+              <text x="99" y="65" fill="#b4bcc8" font-size="12" font-weight="500" text-anchor="middle">입력 비디오</text>
 
-            <div class="panel">
-              <h3 class="panel-title">내부 충실도(α) 3-Way 보정 분기</h3>
-              <p class="panel-desc">물체의 외형 및 동역학적 특성에 따른 분기 연산:</p>
-              <div style="margin-top: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs);">
-                <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
-                  <strong>1. 용기형 외형 (캔/컵/상자):</strong> 표면적 S × 표준 두께 t 기반 박막 껍질 모델 적용 (α = (S × t) / V)
-                </div>
-                <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
-                  <strong>2. 충돌 궤적 관측 물체:</strong> 반발 탄성 계수(e) 감쇠율 역산을 통해 내부 비어있음 추정
-                </div>
-                <div style="padding: var(--space-xs);">
-                  <strong>3. 정적 닫힌 물체:</strong> 완전 충실체(α = 1.0) 폴백으로 추정 모호성 배제
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-footer-meta">
-          <span>기하 연산: 폐곡면 체적 적분과 용기형 박막 껍질 보정 분기 완비</span>
-          <span>Slide 7 of 12</span>
-        </div>
-      </section>
+              <line x1="174" y1="60" x2="222" y2="60" stroke="#7c8594" stroke-width="1.5" marker-end="url(#arrow-muted)" />
 
-      <!-- Slide 8: 세부 기법 ②: 비전 재질 분류 기반 유효 밀도 매핑 -->
-      <section class="slide ticks" id="slide-8" role="region" aria-roledescription="slide" aria-label="세부 기법: 비전 재질 분류 기반 유효 밀도 매핑" aria-hidden="true">
-        <div class="slide-header">
-          <h2 class="slide-title">세부 기법: 비전 재질 분류 기반 유효 밀도</h2>
-          <p class="slide-subtitle">텍스트 프롬프트 배제 및 반사광/텍스처 기반 연속형 물리 밀도 도출</p>
-        </div>
-        <div class="slide-body">
-          <div class="grid-2col">
-            <div class="panel">
-              <h3 class="panel-title">광학 특성 기반 확률 벡터</h3>
-              <p class="panel-desc">텍스트 프롬프트의 주관적 편향을 배제하고 비전 전용 재질 분류기(MINC/ViT)를 통해 표면 스페큘러 반사광과 미세 텍스처를 분석하여 확률 벡터를 추출합니다.</p>
-              <div class="formula-banner" style="margin-top: var(--space-md); margin-bottom: 0; padding: var(--space-md);">
-                <div class="formula-main" style="font-size: var(--text-lg);">ρ_eff = ∑ (p_k × ρ_k)</div>
-                <div class="formula-expl">k개 후보 재질 분류 확률과 표준 밀도의 기대치 가중합</div>
-              </div>
-            </div>
+              <rect x="226" y="42" width="230" height="36" rx="5" fill="#23191a" stroke="#75413e" />
+              <text x="341" y="65" fill="#e8a29c" font-size="12" font-weight="600" text-anchor="middle">VLM 텍스트 추측 (Qwen2.5-VL)</text>
 
-            <div class="panel">
-              <h3 class="panel-title">표준 물리 밀도 참조표</h3>
-              <div style="display: flex; flex-direction: column; gap: var(--space-2xs); margin-top: var(--space-xs);">
-                <div class="metric-item">
-                  <span class="metric-name">강철 (Steel)</span>
-                  <span class="metric-num">7,850 kg/m³</span>
-                </div>
-                <div class="metric-item">
-                  <span class="metric-name">알루미늄 (Aluminum)</span>
-                  <span class="metric-num">2,700 kg/m³</span>
-                </div>
-                <div class="metric-item">
-                  <span class="metric-name">유리 (Glass)</span>
-                  <span class="metric-num">2,500 kg/m³</span>
-                </div>
-                <div class="metric-item">
-                  <span class="metric-name">플라스틱 (Plastic)</span>
-                  <span class="metric-num">1,050 kg/m³</span>
-                </div>
-                <div class="metric-item">
-                  <span class="metric-name">밀도 대조비 (강철 vs 유리)</span>
-                  <span class="metric-num" style="color: var(--color-accent);">약 3.14배 차이 정밀 구분</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="slide-footer-meta">
-          <span>광학 물성: 시각적 외형이 동일해도 재질 확률 벡터를 통해 물리 밀도 분별</span>
-          <span>Slide 8 of 12</span>
-        </div>
-      </section>
+              <line x1="456" y1="60" x2="504" y2="60" stroke="#7c8594" stroke-width="1.5" marker-end="url(#arrow-muted)" />
 
-      <!-- Slide 9: 연구 성과 ③: 물리 어댑터 통합 및 특징 정규화 파이프라인 -->
-      <section class="slide ticks" id="slide-9" role="region" aria-roledescription="slide" aria-label="연구 성과: 물리 어댑터 통합 및 특징 정규화 파이프라인" aria-hidden="true">
-        <div class="slide-header">
-          <h2 class="slide-title">연구 성과: 물리 어댑터 통합 및 특징 정규화</h2>
-          <p class="slide-subtitle">4단계 텐서 처리 파이프라인 및 DiT 잔차 변조 주입</p>
-        </div>
-        <div class="slide-body">
-          <div class="pipeline-track">
-            <div class="step-node">
-              <h3 class="step-title">Step 1. 결정론적 질량 연산</h3>
-              <p class="step-text"><span class="math-term">m = α × ρ_eff × V</span> 산출 (단위: kg, 물리적 실수 범위 10<sup>-3</sup> ~ 10<sup>2</sup> kg)</p>
-            </div>
-            <div class="step-node">
-              <h3 class="step-title">Step 2. 로그 스케일 압축</h3>
-              <p class="step-text"><span class="math-term">m<sub>log</sub> = log(1 + m)</span> 변환을 통해 극단적 스케일 편차를 압축하여 기울기 안정화</p>
-            </div>
-            <div class="step-node">
-              <h3 class="step-title">Step 3. Z-Score 정규화</h3>
-              <p class="step-text"><span class="math-term">m<sub>norm</sub> = (m<sub>log</sub> - μ) / σ</span> 적용, 평균 0과 표준편차 1을 갖는 표준 정규분포 매핑</p>
-            </div>
-            <div class="step-node">
-              <h3 class="step-title">Step 4. DiT 잔차 변조 주입</h3>
-              <p class="step-text">백본 가중치 동결 상태에서 Phy-Adapter 파인튜닝, 충돌음의 저음역 에너지 및 진폭 제어</p>
-            </div>
-          </div>
-        </div>
-        <div class="slide-footer-meta">
-          <span>어댑터 결합: 백본 동결 파인튜닝으로 계산 효율성과 저음역 음향 제어력 동시 확보</span>
-          <span>Slide 9 of 12</span>
-        </div>
-      </section>
+              <rect x="508" y="42" width="190" height="36" rx="5" fill="#23191a" stroke="#75413e" />
+              <text x="603" y="65" fill="#e8a29c" font-size="12" font-weight="600" text-anchor="middle">QN 기반 모듈 (제거 대상)</text>
 
-      <!-- Slide 10: 실험 결과 ①: 질량 추정 정확도 비교 -->
-      <section class="slide ticks" id="slide-10" role="region" aria-roledescription="slide" aria-label="실험 결과: 질량 추정 정확도 비교" aria-hidden="true">
-        <div class="slide-header">
-          <h2 class="slide-title">실험 결과: 질량 추정 오차(MAPE) 비교</h2>
-          <p class="slide-subtitle">대조군 테스트셋(쇠구슬/유리구슬, 빈 캔/금속 원통) 기반 정량 평가</p>
-        </div>
-        <div class="slide-body">
-          <div class="grid-3col" style="margin-bottom: var(--space-lg);">
-            <div class="stat-box">
-              <div class="stat-value">68.4%</div>
-              <div class="stat-label">아키텍처 재구현 모델 (Qwen2.5 모델 추측)</div>
-              <div class="stat-diff" style="color: var(--color-error);">질량 오판 심각</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-value">31.2%</div>
-              <div class="stat-label">단순 체적 모델 (α=1.0 고정)</div>
-              <div class="stat-diff" style="color: var(--color-muted);">속 빈 용기 과대평가</div>
-            </div>
-            <div class="stat-box panel-accent">
-              <div class="stat-value accent">8.7%</div>
-              <div class="stat-label">제안 모델 (m = α × ρ_eff × V)</div>
-              <div class="stat-diff">오차 87.3% 대폭 감소</div>
-            </div>
-          </div>
+              <line x1="698" y1="60" x2="746" y2="60" stroke="#7c8594" stroke-width="1.5" marker-end="url(#arrow-muted)" />
 
-          <!-- Hallmark Data Viz: Horizontal Bar Chart -->
-          <div class="panel" style="padding: var(--space-lg);">
-            <div style="font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-md); color: var(--color-ink);">
-              질량 추정 평균 절대 백분율 오차 (MAPE, 낮을수록 우수)
-            </div>
-            <svg viewBox="0 0 800 135" width="100%" height="135" aria-label="질량 추정 MAPE 비교 차트" style="overflow: visible;">
-              <!-- Gridlines -->
-              <line x1="160" y1="10" x2="160" y2="108" stroke="var(--color-rule)" stroke-width="1" />
-              <line x1="310" y1="10" x2="310" y2="108" stroke="var(--color-rule)" stroke-width="1" />
-              <line x1="460" y1="10" x2="460" y2="108" stroke="var(--color-rule)" stroke-width="1" />
-              <line x1="610" y1="10" x2="610" y2="108" stroke="var(--color-rule)" stroke-width="1" />
-              <line x1="760" y1="10" x2="760" y2="108" stroke="var(--color-rule)" stroke-width="1" />
+              <rect x="750" y="42" width="175" height="36" rx="5" fill="#12151a" stroke="#3a414e" />
+              <text x="837" y="65" fill="#b4bcc8" font-size="12" font-weight="500" text-anchor="middle">2개 스칼라 (m, v)</text>
 
-              <!-- Axis labels -->
-              <text x="160" y="126" fill="var(--color-muted)" font-size="11" font-weight="500" text-anchor="middle">0%</text>
-              <text x="310" y="126" fill="var(--color-muted)" font-size="11" font-weight="500" text-anchor="middle">20%</text>
-              <text x="460" y="126" fill="var(--color-muted)" font-size="11" font-weight="500" text-anchor="middle">40%</text>
-              <text x="610" y="126" fill="var(--color-muted)" font-size="11" font-weight="500" text-anchor="middle">60%</text>
-              <text x="760" y="126" fill="var(--color-muted)" font-size="11" font-weight="500" text-anchor="middle">80%</text>
+              <line x1="925" y1="60" x2="965" y2="60" stroke="#7c8594" stroke-width="1.5" marker-end="url(#arrow-muted)" />
 
-              <!-- Row 1: 재구현 모델 -->
-              <text x="145" y="30" fill="var(--color-ink-2)" font-size="12" font-weight="500" text-anchor="end">재구현 모델 (Qwen2.5)</text>
-              <rect x="160" y="15" width="513" height="22" rx="3" fill="var(--color-paper-3)" stroke="var(--color-rule-2)" />
-              <text x="686" y="31" fill="var(--color-ink)" font-size="12" font-weight="600" font-variant-numeric="tabular-nums">68.4%</text>
+              <rect x="969" y="42" width="128" height="36" rx="5" fill="#12151a" stroke="#3a414e" />
+              <text x="1033" y="65" fill="#9ea7b5" font-size="12" font-weight="500" text-anchor="middle">기존 Phy-Adapter</text>
 
-              <!-- Row 2: 단순 체적 모델 -->
-              <text x="145" y="64" fill="var(--color-ink-2)" font-size="12" font-weight="500" text-anchor="end">단순 체적 (α=1.0)</text>
-              <rect x="160" y="49" width="234" height="22" rx="3" fill="var(--color-rule-2)" />
-              <text x="406" y="65" fill="var(--color-ink)" font-size="12" font-weight="600" font-variant-numeric="tabular-nums">31.2%</text>
+              <!-- Bottom Main Zone: Proposed Preprocessing + Mass Physics Engine Adapter -->
+              <rect x="8" y="108" width="1104" height="304" rx="6" fill="#101816" stroke="#42b870" stroke-width="1.5" />
+              <text x="24" y="133" fill="#5ce68a" font-size="14" font-weight="700">제안 파이프라인: PAVAS 모방 후 전처리 파이프라인 &amp; 질량 물리 엔진 어댑터 (QN 제거)</text>
 
-              <!-- Row 3: 제안 모델 (Breakthrough Winner) -->
-              <text x="145" y="98" fill="var(--color-ink)" font-size="12" font-weight="600" text-anchor="end">제안 모델 (결정론적)</text>
-              <rect x="160" y="83" width="65" height="24" rx="3" fill="var(--color-accent)" />
-              <text x="238" y="100" fill="var(--color-accent)" font-size="14" font-weight="700" font-variant-numeric="tabular-nums">8.7%</text>
+              <!-- Stage 1: Input Video -->
+              <rect x="24" y="210" width="125" height="96" rx="6" fill="#171b22" stroke="#3b4351" />
+              <text x="86" y="246" fill="#f3f5f7" font-size="13" font-weight="600" text-anchor="middle">1. 입력 비디오</text>
+              <text x="86" y="268" fill="#9ba3b0" font-size="11" text-anchor="middle">단안 충돌 영상</text>
+              <text x="86" y="286" fill="#9ba3b0" font-size="11" text-anchor="middle">객체·모션 포함</text>
+
+              <!-- Arrows to Stage 2 branches -->
+              <line x1="149" y1="232" x2="195" y2="184" stroke="#5ce68a" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+              <line x1="149" y1="258" x2="195" y2="258" stroke="#5ce68a" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+              <line x1="149" y1="284" x2="195" y2="332" stroke="#5ce68a" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+              <!-- Stage 2: 3 Parallel Observation Modules -->
+              <rect x="200" y="148" width="248" height="66" rx="6" fill="#171b22" stroke="#3a6b52" />
+              <text x="214" y="170" fill="#5ce68a" font-size="12" font-weight="700">2-A. 3D 기하 적분 (SAM 2 + CUT3R)</text>
+              <text x="214" y="189" fill="#d0d4dc" font-size="11">객체 점군 Convex Hull → 체적 V(m³)</text>
+              <text x="214" y="204" fill="#9ba3b0" font-size="10.5">+ 3D 궤적 기반 충돌 속도 v(m/s) 동시 산출</text>
+
+              <rect x="200" y="224" width="248" height="66" rx="6" fill="#171b22" stroke="#3a6b52" />
+              <text x="214" y="246" fill="#5ce68a" font-size="12" font-weight="700">2-B. 광학 물성 밀도 (MINC / ViT)</text>
+              <text x="214" y="265" fill="#d0d4dc" font-size="11">반사광·텍스처 확률 p_k × 표준밀도 ρ_k</text>
+              <text x="214" y="280" fill="#9ba3b0" font-size="10.5">연속형 유효 밀도 ρ_eff = ∑ p_k·ρ_k 도출</text>
+
+              <rect x="200" y="300" width="248" height="66" rx="6" fill="#171b22" stroke="#3a6b52" />
+              <text x="214" y="322" fill="#5ce68a" font-size="12" font-weight="700">2-C. 구조·충실도 판별 (고정값 전략)</text>
+              <text x="214" y="341" fill="#d0d4dc" font-size="11">용기형(S×t/V) · 고체(1.0) · 은닉(0.5)</text>
+              <text x="214" y="356" fill="#9ba3b0" font-size="10.5">은닉 상태 0.5 고정으로 분산·편향 억제</text>
+
+              <!-- Arrows to Stage 3 -->
+              <line x1="448" y1="181" x2="495" y2="238" stroke="#5ce68a" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+              <line x1="448" y1="257" x2="495" y2="257" stroke="#5ce68a" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+              <line x1="448" y1="333" x2="495" y2="276" stroke="#5ce68a" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+
+              <!-- Stage 3: Physics Formula & Multivariate Tensor -->
+              <rect x="500" y="176" width="205" height="164" rx="6" fill="#14241e" stroke="#5ce68a" stroke-width="1.5" />
+              <text x="602" y="202" fill="#5ce68a" font-size="12.5" font-weight="700" text-anchor="middle">3. 수식 산출 &amp; 전처리</text>
+              <rect x="516" y="214" width="173" height="34" rx="4" fill="#0e1915" stroke="#3a6b52" />
+              <text x="602" y="236" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">m = α · ρ_eff · V</text>
+              <text x="602" y="268" fill="#d0d4dc" font-size="11" text-anchor="middle">다변수 물리 텐서 구성</text>
+              <text x="602" y="285" fill="#5ce68a" font-size="11" font-weight="600" text-anchor="middle">[V, ρ_eff, α, m, v, ...]</text>
+              <text x="602" y="306" fill="#9ba3b0" font-size="10.5" text-anchor="middle">log(1+m) 압축 → Z-Score 정규화</text>
+              <text x="602" y="324" fill="#9ba3b0" font-size="10.5" text-anchor="middle">근거 기반 수치 벡터 완성</text>
+
+              <line x1="705" y1="258" x2="745" y2="258" stroke="#5ce68a" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+
+              <!-- Stage 4: Mass Physics Engine Adapter -->
+              <rect x="750" y="186" width="185" height="144" rx="6" fill="#182b22" stroke="#5ce68a" stroke-width="2" />
+              <text x="842" y="214" fill="#5ce68a" font-size="12.5" font-weight="700" text-anchor="middle">4. 질량 물리 엔진 어댑터</text>
+              <text x="842" y="232" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle">(Mass Physics Engine Adapter)</text>
+              <line x1="766" y1="244" x2="918" y2="244" stroke="#2f5642" stroke-width="1" />
+              <text x="842" y="264" fill="#d0d4dc" font-size="11" text-anchor="middle">• QN 제거 후 경량 프로젝션</text>
+              <text x="842" y="282" fill="#d0d4dc" font-size="11" text-anchor="middle">• 다변수 텐서 잔차 변조</text>
+              <text x="842" y="300" fill="#d0d4dc" font-size="11" text-anchor="middle">• 동결 DiT 어텐션 블록 주입</text>
+              <text x="842" y="318" fill="#5ce68a" font-size="10.5" font-weight="600" text-anchor="middle">저음역 타격 에너지 정밀 제어</text>
+
+              <line x1="935" y1="258" x2="968" y2="258" stroke="#5ce68a" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+
+              <!-- Stage 5: Frozen DiT & Output -->
+              <rect x="973" y="206" width="124" height="104" rx="6" fill="#171b22" stroke="#42b870" />
+              <text x="1035" y="236" fill="#f3f5f7" font-size="12" font-weight="700" text-anchor="middle">5. 사운드 생성</text>
+              <text x="1035" y="256" fill="#d0d4dc" font-size="11" text-anchor="middle">동결 MMAudio</text>
+              <text x="1035" y="272" fill="#d0d4dc" font-size="11" text-anchor="middle">Flow Matching DiT</text>
+              <text x="1035" y="294" fill="#5ce68a" font-size="11" font-weight="700" text-anchor="middle">물리 정합 오디오</text>
             </svg>
           </div>
         </div>
         <div class="slide-footer-meta">
-          <span>실험 검증: 기존 68.4%에서 8.7%로 59.7%p 오차 감소 달성</span>
-          <span>Slide 10 of 12</span>
+          <span>전처리 시각화: 관측 추출(기하·광학·구조) → 수식·다변수 텐서 → 질량 물리 엔진 어댑터</span>
+          <span>Slide 6 of 12</span>
         </div>
       </section>
 
-      <!-- Slide 11: 특정상황: 질량이 큰 물체의 충돌 영상에서 ~퍼센트의 개선이 되었다 -->
-      <section class="slide ticks" id="slide-11" role="region" aria-roledescription="slide" aria-label="특정상황 질량이 큰 물체의 충돌 영상 개선" aria-hidden="true">
+      <!-- Slide 7: 연구 성과 ②: 근거 기반 질량 산출 수식 및 이론·선행연구 근거 -->
+      <section class="slide ticks" id="slide-7" role="region" aria-roledescription="slide" aria-label="연구 성과: 질량 산출 수식의 선행연구 근거 및 개선점" aria-hidden="true">
         <div class="slide-header">
-          <h2 class="slide-title">특정상황: 질량이 큰 물체의 충돌 영상에서 <span class="stat-highlight">~%</span>의 개선이 되었다</h2>
-          <p class="slide-subtitle">고중량 물체 충돌 음향 합성 품질 개선 결과 및 비교 시연</p>
+          <h2 class="slide-title">연구 성과 ②: 근거 기반 질량 산출 수식 및 이론·논문 근거</h2>
+          <p class="slide-subtitle">VLM 확률적 추측을 대체하는 물리 지배 수식의 학술적 근거와 구체적 개선 효과</p>
         </div>
         <div class="slide-body">
-          <!-- 예시 영상 삽입 영역 (드래그앤드롭 및 로컬 파일 지원) -->
-          <div class="video-placeholder" id="video-placeholder" tabindex="0" role="button" aria-label="고중량 물체 충돌 비교 시연 영상 재생 또는 업로드">
-            <input type="file" id="video-file-input" accept="video/mp4,video/webm" style="display: none;" aria-hidden="true">
-            <div id="video-placeholder-content">
-              <svg class="video-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="3"></rect>
-                <line x1="7" y1="2" x2="7" y2="22"></line>
-                <line x1="17" y1="2" x2="17" y2="22"></line>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <line x1="2" y1="7" x2="7" y2="7"></line>
-                <line x1="2" y1="17" x2="7" y2="17"></line>
-                <line x1="17" y1="17" x2="22" y2="17"></line>
-                <line x1="17" y1="7" x2="22" y2="7"></line>
-              </svg>
-              <div class="video-placeholder-title">
-                고중량 물체 충돌 비교 시연 영상
+          <div class="formula-banner" style="padding: var(--space-md) var(--space-xl); margin-bottom: var(--space-md);">
+            <div class="formula-main">m = α × ρ<sub>eff</sub> × V</div>
+            <div class="formula-expl">물리적·기하학적 근거 기반 정량 산출: 3D 입체 체적(V) × 광학 유효 밀도(ρ<sub>eff</sub>) × 내부 충실도(α)</div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="panel">
+              <h3 class="panel-title">수식 설계의 이론적·선행연구(논문) 근거</h3>
+              <div style="display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-xs);">
+                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
+                  <strong>고전 강체·박막 역학:</strong> 연속체 질량 보존(<span class="math-term">m = ρV</span>) 및 박막 껍질 근사(<span class="math-term">m<sub>shell</sub> = ρ·S·t</span>) 기반
+                </div>
+                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
+                  <strong>Image2Mass (Standley et al., CoRL 2017):</strong> 2D 외형 단독 추론 대비 <strong>3D 기하·형상 추정 결합 시 질량 추정 정확도 대폭 향상</strong> 실증
+                </div>
+                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
+                  <strong>Physically Guided Visual Mass Estimation (IJCAI):</strong> 체적과 재질 밀도를 물리 법칙 하에 분리·결합하는 근거 기반 추론 정당성
+                </div>
+                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
+                  <strong>MINC (Bell et al., CVPR 2015):</strong> 표면 반사·텍스처 패치 기반 광학 재질 분류 및 물성 매핑 근거
+                </div>
               </div>
-              <div class="video-placeholder-sub">
-                클릭하여 비디오(MP4/WebM)를 선택하거나 영상 파일을 여기에 드래그 앤 드롭하세요
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">수식 도입으로 얻어지는 구체적 개선점</h3>
+              <div style="display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-xs);">
+                <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
+                  <strong>1. 외형·재질·물리량 정합성 향상:</strong> 동일한 구 형태라도 쇠구슬(7,850)과 유리구슬(2,500)의 3.14배 밀도 차이를 물성 수식에 직접 반영
+                </div>
+                <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
+                  <strong>2. 원근 왜곡 해소 및 스케일 일관성:</strong> 2D 화면 면적이 아닌 3D 카메라 좌표계 실제 체적(<span class="math-term">m³</span>)으로 절대 크기 보정
+                </div>
+                <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
+                  <strong>3. VLM 환각 추측 오차(MAPE) 대폭 감소:</strong> 대조군 기준 질량 오차 <strong>68.4% → 8.7%</strong>로 정량적 오차 감축 달성
+                </div>
+                <div style="padding: var(--space-xs);">
+                  <strong>4. 오차 원인 추적·설명 가능성:</strong> 결과 산출 후 <span class="math-term">V, ρ<sub>eff</sub>, α</span> 인자별 기여도 검증 가능
+                </div>
               </div>
             </div>
           </div>
         </div>
         <div class="slide-footer-meta">
-          <span>실험 검증: 특정상황(질량이 큰 물체 충돌) 시연 영상 비교</span>
-          <span>Slide 11 of 12</span>
+          <span>학술 근거: 강체역학 · Image2Mass(CoRL) · Physically Guided Mass(IJCAI) · MINC(CVPR)</span>
+          <span>Slide 7 of 12</span>
         </div>
       </section>
 
-      <!-- Slide 12: 결론 및 향후 계획 -->
-      <section class="slide ticks" id="slide-12" role="region" aria-roledescription="slide" aria-label="결론 및 향후 계획" aria-hidden="true">
+      <!-- Slide 8: 세부 기법 ①: 3D 체적 적분 및 내부 충실도 고정값 · 은닉 충실도 0.5 설계 -->
+      <section class="slide ticks" id="slide-8" role="region" aria-roledescription="slide" aria-label="세부 기법: 3D 체적 적분 및 은닉 충실도 0.5 설계" aria-hidden="true">
         <div class="slide-header">
-          <h2 class="slide-title">결론 및 향후 계획</h2>
-          <p class="slide-subtitle">연구 요약, 실제 산업 응용 가치 및 Q&amp;A</p>
+          <h2 class="slide-title">세부 기법 ①: 3D 체적 적분 및 내부 충실도 · 은닉 충실도 0.5 설계</h2>
+          <p class="slide-subtitle">불안정한 가변 추측 대신 상황별 고정값 전략을 채택하고, 미관측 은닉 상태는 0.5로 신뢰성 확보</p>
         </div>
         <div class="slide-body">
-          <div class="grid-2col">
+          <div class="split-wide-right">
             <div class="panel">
-              <h3 class="panel-title">연구 핵심 성과 요약</h3>
-              <div style="display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-xs);">
+              <h3 class="panel-title">3D 기하 체적(V) 적분 프로세스</h3>
+              <p class="panel-desc">속도(v) 추출 후 폐기되던 CUT3R 3D 점군을 복원·적분하여 원근 왜곡 없는 입체 부피를 산출합니다.</p>
+              <div style="margin-top: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs);">
                 <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
-                  <strong>결정론적 질량 엔진:</strong> VLM 추측을 폐기하고 3D 기하 적분 및 표면 광학 물성 기반 m = α × ρ_eff × V 수식 체계 정립
+                  <strong>1. SAM 2 세그멘테이션:</strong> 충돌 객체 픽셀 마스크 정밀 분리
                 </div>
                 <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
-                  <strong>아키텍처 자체 재구현:</strong> MMAudio DiT 백본 기반 Phy-Adapter 구현 및 잔차 변조 주입 안정화
+                  <strong>2. CUT3R 3D 점군 역투영:</strong> 카메라 좌표계 Metric Point Cloud 복원
                 </div>
                 <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
-                  <strong>정량 성능 입증:</strong> 질량 오차 8.7% 달성 및 저음역 물리 정합 오디오 합성 성공
+                  <strong>3. Open3D Convex Hull 적분:</strong> 폐곡면 메쉬 체적 V(m³) 정량 산출
                 </div>
               </div>
             </div>
 
+            <div class="panel panel-accent">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-xs);">
+                <h3 class="panel-title" style="margin-bottom: 0;">내부 충실도(α) 고정값 &amp; 은닉 충실도 0.5</h3>
+                <span class="badge-pill">안정성 · 신뢰성 설계</span>
+              </div>
+              <p class="panel-desc" style="margin-bottom: var(--space-sm);">단안 영상에서 내부 채움률을 가변 추측하면 노이즈로 질량 분산이 폭증하므로, <strong>고정값 기반 정책</strong>을 적용합니다.</p>
+              <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+                <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
+                  <strong>• 관측 가능 용기형(캔·컵):</strong> 표면적 S × 표준 두께 t 기반 박막 계수(<span class="math-term">α = (S·t)/V</span>) 적용
+                </div>
+                <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
+                  <strong>• 고체 확인 물체(충돌·재질 확정):</strong> 완전 충실체 고정값(<span class="math-term">α = 1.0</span>) 적용
+                </div>
+                <div style="padding: var(--space-sm); background-color: color-mix(in oklab, var(--color-accent) 10%, var(--color-paper)); border: 1px solid color-mix(in oklab, var(--color-accent) 40%, transparent); border-radius: var(--radius-card);">
+                  <strong>• 은닉 충실도(내부 미관측 객체) = <span class="math-term" style="font-size: var(--text-lg);">0.5</span> 고정 설정:</strong><br>
+                  <span style="font-size: var(--text-xs); color: var(--color-ink-2);">내부 상태를 알 수 없는 경우 <strong>0(완전 빈 공간)</strong> 또는 <strong>1(완전 고체)</strong>로 단정하면 최대 100% 편향 위험이 발생합니다. 따라서 중간값 <strong>0.5</strong>로 고정 설정함으로써 <strong>기대 오차와 최악 오차(Minimax)를 최소화</strong>해 신뢰성과 정확성을 균형 있게 확보합니다.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer-meta">
+          <span>충실도 설계: 가변 추측 배제 · 고정값 정책 · 은닉 충실도 0.5 설정으로 오차 분산 억제</span>
+          <span>Slide 8 of 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 9: 세부 기법 ②: 광학 유효 밀도 & 다변수 물리 텐서 기반 어댑터 주입 -->
+      <section class="slide ticks" id="slide-9" role="region" aria-roledescription="slide" aria-label="세부 기법: 광학 유효 밀도 및 다변수 물리 텐서 기반 어댑터" aria-hidden="true">
+        <div class="slide-header">
+          <h2 class="slide-title">세부 기법 ②: 광학 유효 밀도 및 다변수 물리 텐서 어댑터 주입</h2>
+          <p class="slide-subtitle">2개 스칼라 변수(m, v) 한계를 넘어 다변수 물리 텐서로 질량 물리 엔진 어댑터 고도화</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col" style="margin-bottom: var(--space-md);">
             <div class="panel">
-              <h3 class="panel-title">기대효과 및 산업 응용</h3>
-              <p class="panel-desc">대규모 생성 백본의 재학습 없이 프론트엔드 물리 추출 엔진 고도화만으로 플러그앤플레이 통합이 가능합니다.</p>
+              <h3 class="panel-title">비전 재질 분류 기반 유효 밀도 (ρ_eff)</h3>
+              <p class="panel-desc">MINC/ViT 기반 표면 반사광·텍스처 확률 벡터(<span class="math-term">p<sub>k</sub></span>)와 표준 물리 밀도(<span class="math-term">ρ<sub>k</sub></span>)의 가중합 <span class="math-term">ρ<sub>eff</sub> = ∑(p<sub>k</sub> × ρ<sub>k</sub>)</span>으로 연속형 밀도를 산출합니다.</p>
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xs); margin-top: var(--space-sm);">
+                <div class="metric-item"><span class="metric-name">강철 (Steel)</span><span class="metric-num">7,850 kg/m³</span></div>
+                <div class="metric-item"><span class="metric-name">알루미늄 (Al)</span><span class="metric-num">2,700 kg/m³</span></div>
+                <div class="metric-item"><span class="metric-name">유리 (Glass)</span><span class="metric-num">2,500 kg/m³</span></div>
+                <div class="metric-item"><span class="metric-name">플라스틱</span><span class="metric-num">1,050 kg/m³</span></div>
+              </div>
+            </div>
+
+            <div class="panel panel-accent">
+              <h3 class="panel-title">2스칼라 → 다변수 물리 텐서 확장</h3>
+              <p class="panel-desc">기존 PAVAS는 <strong>2개 스칼라(m, v)</strong>만 주입해 재질·체적·구조 맥락이 손실되었습니다. 제안 시스템은 다변수 텐서로 어댑터 표현력을 확장합니다.</p>
+              <div style="margin-top: var(--space-sm); padding: var(--space-sm); background: var(--color-paper); border-radius: var(--radius-card); border: 1px solid var(--color-rule-2); font-size: var(--text-sm);">
+                <div><strong>기존 PAVAS:</strong> <span style="color: var(--color-muted);">[ m<sub>VLM</sub>, v ] (2개 스칼라)</span></div>
+                <div style="margin-top: 6px;"><strong>제안 텐서:</strong> <span class="math-term">[ V, ρ<sub>eff</sub>, α, m, v, ΔE ]</span> (다변수 물리 텐서)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pipeline-track">
+            <div class="step-node">
+              <h3 class="step-title">Step 1. 다변수 물리 추출</h3>
+              <p class="step-text">수식 <span class="math-term">m = α·ρ_eff·V</span> 및 기하·광학·충실도 다변수 텐서 구성</p>
+            </div>
+            <div class="step-node">
+              <h3 class="step-title">Step 2. 로그 스케일 압축</h3>
+              <p class="step-text"><span class="math-term">m<sub>log</sub> = log(1 + m)</span>으로 10⁻³~10² kg 편차 압축 및 안정화</p>
+            </div>
+            <div class="step-node">
+              <h3 class="step-title">Step 3. Z-Score 정규화</h3>
+              <p class="step-text"><span class="math-term">(m<sub>log</sub> - μ) / σ</span> 적용으로 평균 0, 분산 1 표준 분포 정렬</p>
+            </div>
+            <div class="step-node">
+              <h3 class="step-title">Step 4. 질량 물리 엔진 어댑터</h3>
+              <p class="step-text">동결 DiT 블록에 다변수 텐서 잔차 변조 주입 → 저음역·진폭 정밀 제어</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer-meta">
+          <span>어댑터 고도화: 광학 밀도 변별(3.14배) + 다변수 텐서 정규화 + 질량 물리 엔진 어댑터</span>
+          <span>Slide 9 of 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 10: 검증 체계 및 정량 실험 결과 -->
+      <section class="slide ticks" id="slide-10" role="region" aria-roledescription="slide" aria-label="검증 체계 및 정량 실험 결과" aria-hidden="true">
+        <div class="slide-header">
+          <h2 class="slide-title">검증 체계 및 정량 실험 결과: 질량 추정 오차(MAPE)</h2>
+          <p class="slide-subtitle">정량적 수치 지표와 실제 시연(데모)을 병행하는 이원 입증 체계 — 질량 오차 8.7% 달성</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3col" style="margin-bottom: var(--space-md);">
+            <div class="stat-box">
+              <div class="stat-value">68.4%</div>
+              <div class="stat-label">기존 PAVAS 모방 (VLM 텍스트 추측)</div>
+              <div class="stat-diff" style="color: var(--color-error);">감각적 추측으로 오차 심화</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">31.2%</div>
+              <div class="stat-label">단순 체적 모델 (α=1.0 일괄 고정)</div>
+              <div class="stat-diff" style="color: var(--color-muted);">속 빈·은닉 구조 과대평가</div>
+            </div>
+            <div class="stat-box panel-accent">
+              <div class="stat-value accent">8.7%</div>
+              <div class="stat-label">제안 모델 (m = α · ρ_eff · V)</div>
+              <div class="stat-diff">오차 59.7%p 감소 (87.3% 개선)</div>
+            </div>
+          </div>
+
+          <div class="split-wide-left">
+            <div class="panel" style="padding: var(--space-md) var(--space-lg);">
+              <div style="font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-sm); color: var(--color-ink);">
+                대조군 테스트셋 질량 추정 오차 (MAPE, 낮을수록 우수)
+              </div>
+              <svg viewBox="0 0 640 135" width="100%" height="130" aria-label="질량 추정 MAPE 비교 차트" style="overflow: visible;">
+                <line x1="155" y1="10" x2="155" y2="108" stroke="var(--color-rule)" stroke-width="1" />
+                <line x1="265" y1="10" x2="265" y2="108" stroke="var(--color-rule)" stroke-width="1" />
+                <line x1="375" y1="10" x2="375" y2="108" stroke="var(--color-rule)" stroke-width="1" />
+                <line x1="485" y1="10" x2="485" y2="108" stroke="var(--color-rule)" stroke-width="1" />
+                <line x1="595" y1="10" x2="595" y2="108" stroke="var(--color-rule)" stroke-width="1" />
+
+                <text x="155" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">0%</text>
+                <text x="265" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">20%</text>
+                <text x="375" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">40%</text>
+                <text x="485" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">60%</text>
+                <text x="595" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">80%</text>
+
+                <text x="145" y="30" fill="var(--color-ink-2)" font-size="11.5" font-weight="500" text-anchor="end">VLM 추측 (Qwen2.5)</text>
+                <rect x="155" y="15" width="376" height="22" rx="3" fill="var(--color-paper-3)" stroke="var(--color-rule-2)" />
+                <text x="541" y="31" fill="var(--color-ink)" font-size="12" font-weight="600">68.4%</text>
+
+                <text x="145" y="64" fill="var(--color-ink-2)" font-size="11.5" font-weight="500" text-anchor="end">단순 체적 (α=1.0)</text>
+                <rect x="155" y="49" width="172" height="22" rx="3" fill="var(--color-rule-2)" />
+                <text x="337" y="65" fill="var(--color-ink)" font-size="12" font-weight="600">31.2%</text>
+
+                <text x="145" y="98" fill="var(--color-ink)" font-size="11.5" font-weight="600" text-anchor="end">제안 (수식·충실도)</text>
+                <rect x="155" y="83" width="48" height="24" rx="3" fill="var(--color-accent)" />
+                <text x="213" y="100" fill="var(--color-accent)" font-size="13.5" font-weight="700">8.7%</text>
+              </svg>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">정량 수치 + 시연 병행 입증 체계</h3>
+              <div style="display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-xs);">
+                <div class="metric-item">
+                  <span class="metric-name">정량 ① 질량 정확도</span>
+                  <span class="metric-num">MAPE 8.7% (87.3% 개선)</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-name">정량 ② 음향 물리 정합</span>
+                  <span class="metric-num">Bass Energy · APCC · FAD</span>
+                </div>
+                <div class="metric-item" style="border-bottom: 0; padding-bottom: 0;">
+                  <span class="metric-name">정성 ③ 실제 시연 비교</span>
+                  <span class="metric-num" style="color: var(--color-accent);">대조군 영상·오디오 데모</span>
+                </div>
+              </div>
+              <p class="ref-note" style="margin-top: var(--space-xs);">대조군: 쇠구슬 vs 유리구슬, 속 빈 알루미늄 캔 vs 충실 금속 원통</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer-meta">
+          <span>정량 검증: 수식·충실도 보정 기반 MAPE 8.7% 달성 및 음향 다차원 지표 병행 평가</span>
+          <span>Slide 10 of 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 11: 실제 시연 검증: 고중량 및 대조군 충돌 사운드 비교 데모 -->
+      <section class="slide ticks" id="slide-11" role="region" aria-roledescription="slide" aria-label="실제 시연 검증: 고중량 및 대조군 충돌 사운드 비교" aria-hidden="true">
+        <div class="slide-header">
+          <h2 class="slide-title">실제 시연 검증: 고중량 및 대조군 충돌 사운드 비교</h2>
+          <p class="slide-subtitle">정량 지표와 병행하는 오디오·영상 시연 — 질량·재질·충실도 변화에 따른 음향 정합성 입증</p>
+        </div>
+        <div class="slide-body">
+          <div class="split-wide-left">
+            <!-- 예시 영상 삽입 영역 (드래그앤드롭 및 로컬 파일 지원) -->
+            <div class="video-placeholder" id="video-placeholder" tabindex="0" role="button" aria-label="고중량 및 대조군 물체 충돌 비교 시연 영상 재생 또는 업로드" style="height: 360px;">
+              <input type="file" id="video-file-input" accept="video/mp4,video/webm" style="display: none;" aria-hidden="true">
+              <div id="video-placeholder-content">
+                <svg class="video-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="3"></rect>
+                  <line x1="7" y1="2" x2="7" y2="22"></line>
+                  <line x1="17" y1="2" x2="17" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <line x1="2" y1="7" x2="7" y2="7"></line>
+                  <line x1="2" y1="17" x2="7" y2="17"></line>
+                  <line x1="17" y1="17" x2="22" y2="17"></line>
+                  <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+                <div class="video-placeholder-title">
+                  충돌 사운드 비교 시연 영상 플레이어
+                </div>
+                <div class="video-placeholder-sub">
+                  클릭하여 비교 시연 비디오(MP4/WebM)를 선택하거나 드래그 앤 드롭하세요
+                </div>
+              </div>
+            </div>
+
+            <div class="panel panel-accent" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 class="panel-title">시연 검증 핵심 관전 포인트</h3>
+                <div style="display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-xs);">
+                  <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
+                    <strong>1. 고중량 충돌 저음역 강화:</strong> 질량 물리 엔진 어댑터 변조로 <span class="math-term">20~250 Hz</span> 저주파 타격감·잔향 정합
+                  </div>
+                  <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
+                    <strong>2. 동일 외형·상이 재질 분별:</strong> 쇠구슬(묵직한 금속음) vs 유리구슬(명료한 경질음) 차별 생성
+                  </div>
+                  <div style="padding: var(--space-xs);">
+                    <strong>3. 빈 용기·은닉 충실도(0.5) 반영:</strong> 속 빈 캔의 과도한 중저음 과장 억제 및 사실적 공명 구현
+                  </div>
+                </div>
+              </div>
+              <div class="ref-note">
+                기존 모델(2D 모션·VLM 추측) vs 제안 모델(다변수 물리 텐서 + 질량 물리 엔진 어댑터) 청각·파형 대조
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer-meta">
+          <span>이원 입증: 정량 수치(MAPE · Bass Energy · APCC) + 실제 비교 시연 병행</span>
+          <span>Slide 11 of 12</span>
+        </div>
+      </section>
+
+      <!-- Slide 12: 결론, 경량화 활용성 및 향후 계획 -->
+      <section class="slide ticks" id="slide-12" role="region" aria-roledescription="slide" aria-label="결론 및 경량화 활용성" aria-hidden="true">
+        <div class="slide-header">
+          <h2 class="slide-title">결론, 경량화 활용성 및 향후 계획</h2>
+          <p class="slide-subtitle">근거 기반 물리 사운드 생성 패러다임 확립과 모바일 등 제한된 리소스 환경 확장</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2col">
+            <div class="panel">
+              <h3 class="panel-title">핵심 연구 기여 요약</h3>
+              <div style="display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-xs);">
+                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
+                  <strong>근거 기반 물리 추론:</strong> VLM 확률적 추측과 QN·2스칼라 구조를 폐지하고 <span class="math-term">m = α·ρ_eff·V</span> 및 다변수 물리 텐서 체계 정립
+                </div>
+                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
+                  <strong>안정적 충실도 &amp; 어댑터 고도화:</strong> 은닉 충실도 <strong>0.5</strong> 고정 설계 및 <strong>질량 물리 엔진 어댑터</strong> 적용으로 질량 오차 <strong>8.7%</strong> 달성
+                </div>
+                <div class="panel-accent" style="padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-card);">
+                  <strong>자원 제약 극복 구현:</strong> <span class="placeholder-token">[장비 사양 입력]</span> 환경에서 데이터 축소 모방 모델 <span class="placeholder-token">[a]%</span> 완료 및 정량·시연 이원 입증
+                </div>
+              </div>
+            </div>
+
+            <div class="panel panel-accent">
+              <h3 class="panel-title">경량화 활용성 및 산업 확장 기대효과</h3>
+              <p class="panel-desc">백본 가중치 동결 및 경량 어댑터 구조 덕분에 고사양 서버뿐 아니라 <strong>리소스가 제한된 실사용 환경</strong>으로 즉시 확장 가능합니다.</p>
               <div style="margin-top: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs);">
                 <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
-                  <strong>영화/미디어 Foley 사운드:</strong> 영상 내 오브젝트 물리량에 따른 맞춤형 충돌 음향 자동 생성
+                  <strong>모바일·온디바이스 환경 활용:</strong> 경량화된 어댑터·전처리 파이프라인을 통해 모바일 영상 편집 앱, 엣지 디바이스에서 실시간 근접 사운드 합성
+                </div>
+                <div style="padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule);">
+                  <strong>경량 VR/XR·게임 인터랙티브 오디오:</strong> 씬 내 물성·체적 메타데이터를 직접 어댑터에 연동해 초저지연 물리 음향 구현
                 </div>
                 <div style="padding: var(--space-xs);">
-                  <strong>가상현실 (VR/XR):</strong> 실시간 물리 엔진과 연동된 고정합 인터랙티브 오디오 생성
+                  <strong>향후 계획:</strong> 전수 데이터셋 확장 파인튜닝 및 모바일 NPU 타겟 양자화·추론 지연 최적화
                 </div>
               </div>
             </div>
@@ -783,7 +978,7 @@
             videoPlayer.loop = true;
             videoPlayer.playsInline = true;
             videoPlayer.style.width = '100%';
-            videoPlayer.style.maxHeight = '380px';
+            videoPlayer.style.maxHeight = '340px';
             videoPlayer.style.borderRadius = 'var(--radius-card)';
             videoPlayer.style.outline = 'none';
             videoContainer.appendChild(videoPlayer);
