@@ -452,7 +452,7 @@ body {
   font-size: clamp(3rem, 4.5vw, 3.75rem);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  color: var(--color-ink);
+  color: var(--color-accent);
 }
 
 .stat-label {
@@ -612,6 +612,63 @@ body {
   border: 1px dashed color-mix(in oklab, var(--color-accent) 55%, transparent);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+/* Formula Triad Block: Acoustic Role / Contribution / Literature Basis */
+.triad-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--space-xs);
+}
+
+.triad-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: start;
+  gap: var(--space-xs);
+  padding: 7px 10px;
+  background-color: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: 4px;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+
+.triad-row.accent-row {
+  border-color: color-mix(in oklab, var(--color-accent) 32%, var(--color-rule));
+  background-color: color-mix(in oklab, var(--color-accent) 5%, var(--color-paper-2));
+}
+
+.triad-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  background-color: color-mix(in oklab, var(--color-accent) 15%, var(--color-paper));
+  color: var(--color-accent);
+  border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 35%, transparent);
+}
+
+.triad-tag.muted {
+  background-color: var(--color-paper-3);
+  color: var(--color-ink);
+  border-color: var(--color-rule-2);
+}
+
+.formula-chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+  background-color: color-mix(in oklab, var(--color-accent) 12%, var(--color-paper));
+  border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 35%, transparent);
 }
 
 /* Math Terminology & Sub/Superscripts */
