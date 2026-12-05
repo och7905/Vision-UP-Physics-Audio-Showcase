@@ -147,28 +147,8 @@ style: |
 
 ---
 
-<!-- Slide 5: 연구 성과 ①: PAVAS 재구현 · QN 제거 · 경량화 활용성 -->
-## 4. 연구 성과 ①: PAVAS 재구현 · QN 제거 · 경량화 활용성
-
-<div class="box">
-  <h3>데이터 축소 환경 재구현 모델 <code>10%</code> 구현 완료</h3>
-  <p>비공개 공식 코드 환경에서 <strong>Windows Server · RTX PRO 6000 96GB</strong> 서버를 구축해, 데이터 축소 조건에서도 핵심 PAVAS <strong>재구현 모델 10%</strong> 구현·학습을 완료하고 오디오 디코딩 동작을 검증했습니다.</p>
-</div>
-
-<div class="box">
-  <h3>QN 제거 및 질량 물리 엔진 어댑터 전환</h3>
-  <p>기존 PAVAS의 <strong>QN 기반 추론 경로를 제거</strong>하고 직접 설계한 <strong>질량 물리 엔진 어댑터(Mass Physics Engine Adapter)</strong>로 대체하여 연산 효율과 물리 정합성을 동시에 높였습니다.</p>
-</div>
-
-<div class="box">
-  <h3>모바일 등 리소스 제한 환경 활용성</h3>
-  <p>백본 동결 + 경량 어댑터 및 수식 기반 전처리 구조를 통해 <strong>모바일 온디바이스·엣지 XR·저사양 환경</strong>에서도 활용 가능한 실용적 확장성을 확보했습니다.</p>
-</div>
-
----
-
-<!-- Slide 6: PAVAS 재구현 후 전처리 파이프라인 시각화 -->
-## 5. PAVAS 재구현 후 전처리 파이프라인 및 어댑터 아키텍처
+<!-- Slide 5: PAVAS 재구현 후 전처리 파이프라인 시각화 -->
+## 4. PAVAS 재구현 후 전처리 파이프라인 및 어댑터 아키텍처
 
 ```
 [기존 PAVAS]  비디오 ──▶ VLM 텍스트 추측(Qwen2.5-VL) ──▶ QN 기반 모듈 ──▶ 2개 스칼라(m, v) ──▶ 기존 어댑터
@@ -191,6 +171,26 @@ style: |
                                           ▼
                  (5) 동결 MMAudio DiT ──▶ 진폭·저음역·포먼트·Decay 곡선·바운스/비산음 제어
 ```
+
+---
+
+<!-- Slide 6: 연구 성과 ①: PAVAS 재구현 · QN 제거 · 경량화 활용성 -->
+## 5. 연구 성과 ①: PAVAS 재구현 · QN 제거 · 경량화 활용성
+
+<div class="box">
+  <h3>데이터 축소 환경 재구현 모델 <code>10%</code> 구현 완료</h3>
+  <p>비공개 공식 코드 환경에서 <strong>Windows Server · RTX PRO 6000 96GB</strong> 서버를 구축해, 데이터 축소 조건에서도 핵심 PAVAS <strong>재구현 모델 10%</strong> 구현·학습을 완료하고 오디오 디코딩 동작을 검증했습니다.</p>
+</div>
+
+<div class="box">
+  <h3>QN 제거 및 질량 물리 엔진 어댑터 전환</h3>
+  <p>기존 PAVAS의 <strong>QN 기반 추론 경로를 제거</strong>하고 직접 설계한 <strong>질량 물리 엔진 어댑터(Mass Physics Engine Adapter)</strong>로 대체하여 연산 효율과 물리 정합성을 동시에 높였습니다.</p>
+</div>
+
+<div class="box">
+  <h3>모바일 등 리소스 제한 환경 활용성</h3>
+  <p>백본 동결 + 경량 어댑터 및 수식 기반 전처리 구조를 통해 <strong>모바일 온디바이스·엣지 XR·저사양 환경</strong>에서도 활용 가능한 실용적 확장성을 확보했습니다.</p>
+</div>
 
 ---
 
