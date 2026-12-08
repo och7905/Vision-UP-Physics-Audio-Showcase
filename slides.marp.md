@@ -135,7 +135,7 @@ style: |
 - **Phase 1. PAVAS 재구현 & 경량화:** MMAudio DiT 역분석, QN 제거 및 **데이터 축소 `10%`를 학습한 모델** 완료
 - **Phase 2. 근거 기반 질량 엔진:** 수식 정립, 3D 체적·광학 유효 밀도·은닉 충실도(`0.5`) 보정 체계 구축
 - **Phase 3. 전처리 & 어댑터 통합:** 다변수 물리 텐서 정규화 및 질량 물리 엔진 어댑터 잔차 변조 통합
-- **Phase 4. 이원 검증 & 경량 확장:** 정량 수치 + 실제 시연 병행 검증 및 모바일 등 경량 환경 확장
+- **Phase 4. 시연 검증 & 경량 확장:** 3단 대조 시연 검증 + 향후 정량 평가 설계 및 모바일 경량 환경 확장
 
 | 비교 항목 | PAVAS 기준 환경 (다중 GPU 클러스터) | 우리 연구 환경 (Windows Server Workstation) | 수치 배율 및 효율 |
 | :--- | :--- | :--- | :--- |
@@ -203,7 +203,7 @@ style: |
 
 ### 1) 질량 산출 수식 ($m = \alpha \cdot \rho_{\text{eff}} \cdot V$)
 - **음향 역할:** 충돌 **초기 진폭(Peak Amplitude)**과 **저음역($20\text{--}250\,\text{Hz}$) 임팩트 에너지** 크기 결정
-- **기여·개선:** VLM 외형 착시 해소, 질량 오차(MAPE) **68.4% → 8.7%**(87.3% 개선), 인자별 역산 투명성 확보
+- **기여·개선:** VLM 외형 착시 및 큰 추정 편차 완화, 인자별($V\cdot\rho_{\text{eff}}\cdot\alpha$) 역산 투명성 및 정량 물리 일관성 확보
 - **이론·근거:** 강체 질량 보존($m=\rho V$), *Image2Mass*(CoRL 2017), *Physically Guided Visual Mass Estimation*(IJCAI)
 
 ### 2) 충돌 운동에너지 수식 ($E_k = \frac{1}{2} m v^2$)
@@ -223,7 +223,7 @@ style: |
 
 ### 2) 내부 충실도 고정값 ($\alpha = \frac{S \cdot t}{V}$, 고체 $1.0$) & 은닉 충실도 `0.5`
 - **음향 역할:** **내부 공동 공진(Cavity Resonance), 잔향 감쇠(Decay) 곡선, 꽉 찬 둔탁음 vs 빈 캔 고차 공명음** 구분 제어
-- **기여·개선:** 가변 추측 분산 폭증 및 빈 용기 과대평가(31.2% → 8.7%) 해소; 은닉 `0.5`로 최대 편향(100%) 차단
+- **기여·개선:** 가변 추측 분산 폭증 및 빈 용기 과대평가 편향 완화; 은닉 `0.5` 고정으로 극단(`0`/`1`) 오판 위험 억제
 - **이론·근거:** 박막 껍질 근사($m_{\text{shell}}=\rho S t$), 헬름홀츠·쉘 음향 공명 원리, 결정이론적 **Minimax 대칭 중간값(`0.5`)**
 
 ---
@@ -241,19 +241,17 @@ style: |
 
 ---
 
-<!-- Slide 10: 검증 체계 및 정량 실험 결과 -->
-## 9. 검증 체계 및 정량 실험 결과: 질량 오차(MAPE) · 원본 유사도
+<!-- Slide 10: 검증 체계 및 평가 설계: 대조 시연 · 물리 정합성 -->
+## 9. 검증 체계 및 평가 설계: 대조 시연 · 물리 정합성
 
-| 질량 추정 방식 | MAPE (%) | 평가 결과 |
-| :--- | :---: | :--- |
-| 기존 PAVAS 재구현 (VLM 텍스트 추측) | **68.4%** | 감각적 추측으로 인한 심각한 질량 오판 |
-| 단순 체적 모델 ($\alpha=1.0$ 일괄 고정) | **31.2%** | 속 빈·은닉 구조 물체 질량 과대평가 |
-| **제안 모델 ($m = \alpha \cdot \rho_{\text{eff}} \cdot V$)** | <span class="highlight">8.7%</span> | **오차 59.7%p 대폭 감소 (87.3% 개선)** |
+### 핵심 검증 ①: 3단 대조 시연 체계 & 향후 정량 평가 지표
+- **3단 비교 시연:** **원본 영상 오디오** vs **재구현 모델(Stage 1+2)** vs **물리 어댑터 적용 모델(Stage 3)** 청각·파형 직접 대조
+- **향후 정량 평가 지표 (Planned Metrics):** 질량 추정 오차(**MAPE**), 저음역($20\text{--}250\,\text{Hz}$) 에너지 비율, 물리-음향 상관도(**APCC**), 오디오 품질 거리(**FAD**)
 
-### 원본 대비 유사도 비교 (Stage 1+2 vs Stage 1+2+3) & 이원 입증 체계
-- **스펙트럼·주파수 패턴 유사도:** Stage 1+2(PAVAS 재구현) `30.4` $\to$ Stage 1+2+3(물리 어댑터 적용) <span class="highlight">36.2</span> (**+5.8%p 개선**)
-- **시간별 소리 크기 패턴 유사도:** Stage 1+2(PAVAS 재구현) `52.6` $\to$ Stage 1+2+3(물리 어댑터 적용) <span class="highlight">57.4</span> (**+4.8%p 개선**)
-- **정량 + 시연 연계:** **Bass Energy · APCC · FAD** 및 대조군/고중량 충돌 시연을 병행하여 주파수·시간축 강약 정합성 동시 입증
+### 설계 근거: 선행연구 기반 질량 추론 3단계 구조 비교
+- **1단계 — 기존 PAVAS 재구현 (VLM 텍스트 추측):** 선행 연구에서 VLM 직접 수치 추론 시 외형 착시 및 큰 추정 편차가 보고됨 $\to$ 정량 물리 일관성 부족
+- **2단계 — 단순 체적 모델 ($\alpha=1.0$ 일괄 고정):** 3D 기하 체적과 밀도 결합 시 VLM 추측 대비 오차가 감소하는 경향이 보고되나, 속 빈 용기·은닉 구조를 꽉 찬 고체로 과대평가하는 한계 잔존
+- **3단계 — 제안 모델 ($m = \alpha \cdot \rho_{\text{eff}} \cdot V$):** 3D 체적($V$)·광학 유효 밀도($\rho_{\text{eff}}$)·충실도($\alpha$, 은닉 기본값 `0.5`) 분리 산출 및 충돌 운동에너지($E_k = \frac{1}{2}mv^2$) 정식화로 구조적 과대평가 편향 완화
 
 ---
 
@@ -262,7 +260,7 @@ style: |
 
 <div class="box" style="height: 270px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px dashed #363b47; text-align: center;">
   <p style="font-size: 24px; color: #8b92a0; margin-bottom: 8px;">🎬 충돌 사운드 비교 시연 영상 영역</p>
-  <p style="font-size: 15px; color: #555e70;">(정량 지표와 병행하는 고중량·대조군 비교 시연 영상 재생 영역)</p>
+  <p style="font-size: 15px; color: #555e70;">(원본 · 재구현 Stage 1+2 · 물리 어댑터 Stage 3 대조 시연 재생 영역)</p>
 </div>
 
 - **고중량 충돌 저음역 강화:** $E_k = \frac{1}{2}mv^2$·질량 어댑터 변조로 $20\text{--}250\,\text{Hz}$ 저주파 타격감 및 Decay 정합
@@ -278,8 +276,8 @@ style: |
   <h3>핵심 연구 기여 요약</h3>
   <ul>
     <li>VLM 확률적 추측·QN·2스칼라 구조를 <strong>물리 수식($m=\alpha\rho_{\text{eff}}V$, $E_k=\frac{1}{2}mv^2$)·다변수 물리 텐서·질량 물리 엔진 어댑터</strong>로 고도화</li>
-    <li>안정적 고정값 및 <strong>은닉 충실도 <code>0.5</code></strong> 설정으로 질량 오차 <strong>8.7%</strong> 달성 및 음향 생성 요소 직접 제어 근거 확보</li>
-    <li><strong>Windows Server · RTX PRO 6000 96GB · Xeon w5-3433 · 64GB RAM</strong> 환경에서 <strong>데이터 축소 <code>10%</code>를 학습한 모델</strong> 구현 및 정량·시연 이원 검증 완료</li>
+    <li>안정적 고정값 및 <strong>은닉 충실도 <code>0.5</code></strong> 설정으로 구조적 과대평가 편향을 완화하고 음향 생성 요소 직접 제어 근거 확보</li>
+    <li><strong>Windows Server · RTX PRO 6000 96GB · Xeon w5-3433 · 64GB RAM</strong> 환경에서 <strong>데이터 축소 <code>10%</code>를 학습한 모델</strong> 구현 및 대조 시연·향후 정량 평가 체계 구축</li>
   </ul>
 </div>
 
@@ -337,7 +335,7 @@ style: |
 
 | 수식 / 모듈명 | 음향 생성 시 제어 역할 | 기존 PAVAS 대비 개선점 | 이론·선행연구 근거 |
 | :--- | :--- | :--- | :--- |
-| **$m = \alpha \cdot \rho_{\text{eff}} \cdot V$** | 초기 진폭 및 저음역($20\text{--}250\,\text{Hz}$) 임팩트 에너지 | VLM 착시 해소 · MAPE 68.4% → 8.7% | 강체 역학, *Image2Mass*(CoRL 2017), IJCAI |
+| **$m = \alpha \cdot \rho_{\text{eff}} \cdot V$** | 초기 진폭 및 저음역($20\text{--}250\,\text{Hz}$) 임팩트 에너지 | VLM 외형 착시·편차 완화 · 인자별 역산 | 강체 역학, *Image2Mass*(CoRL 2017), IJCAI |
 | **$E_k = \frac{1}{2}mv^2$** | 잔향 감쇠(Decay) 길이 및 바운스 vs 비산음 분기 | 고·저속 충돌 음량 편차 보정 · APCC 향상 | 충격량-운동량 원리, *PAVAS*(CVPR 2026) |
 | **$V$ (Convex Hull)** | 기본 공명 진동수 및 저주파 대역폭 스케일링 | CUT3R 점군 재활용 · 단안 원근 왜곡 제거 | 다면체 발산정리, 복사 크기-공진 원리 |
 | **$\alpha = \frac{S\cdot t}{V}$ · 은닉 `0.5`** | 내부 공동 공진, Decay, 고체 vs 빈 용기 공명 | 빈 캔 과대평가 해소 · 은닉 `0.5` 편향 억제 | 박막 근사, 쉘 음향학, Minimax 중간값(`0.5`) |
