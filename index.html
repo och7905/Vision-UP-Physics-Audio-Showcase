@@ -754,25 +754,7 @@
           <p class="slide-subtitle">Stage 1+2(PAVAS 재구현) 대비 Stage 1+2+3(물리 어댑터 적용)의 질량 정확도 및 원본 음향 정합성 입증</p>
         </div>
         <div class="slide-body">
-          <div class="grid-3col" style="margin-bottom: var(--space-sm);">
-            <div class="stat-box" style="padding: var(--space-sm) var(--space-md);">
-              <div class="stat-value" style="font-size: var(--text-2xl);">68.4%</div>
-              <div class="stat-label">기존 PAVAS 재구현 (VLM 텍스트 추측)</div>
-              <div class="stat-diff" style="color: var(--color-error);">감각적 추측으로 오차 심화</div>
-            </div>
-            <div class="stat-box" style="padding: var(--space-sm) var(--space-md);">
-              <div class="stat-value" style="font-size: var(--text-2xl);">31.2%</div>
-              <div class="stat-label">단순 체적 모델 (α=1.0 일괄 고정)</div>
-              <div class="stat-diff" style="color: var(--color-muted);">속 빈·은닉 구조 과대평가</div>
-            </div>
-            <div class="stat-box panel-accent" style="padding: var(--space-sm) var(--space-md);">
-              <div class="stat-value accent" style="font-size: var(--text-2xl);">8.7%</div>
-              <div class="stat-label">제안 모델 (m = α · ρ_eff · V)</div>
-              <div class="stat-diff">오차 59.7%p 감소 (87.3% 개선)</div>
-            </div>
-          </div>
-
-          <div class="grid-2col" style="gap: var(--space-md);">
+          <div class="grid-2col" style="gap: var(--space-md); margin-bottom: var(--space-sm);">
             <div class="panel" style="padding: var(--space-md);">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-xs); gap: 8px; flex-wrap: wrap;">
                 <h3 class="panel-title" style="margin-bottom: 0; font-size: var(--text-md);">원본 대비 유사도: Stage 1+2 vs Stage 1+2+3</h3>
@@ -834,6 +816,41 @@
                 <span class="triad-tag muted">음향 근거</span>
                 <span>질량·E<sub>k</sub> 오차 감소(8.7%) → 저음역(20~250Hz) 에너지 오차 및 APCC·원본 유사도 직접 개선</span>
               </div>
+            </div>
+          </div>
+
+          <div class="grid-3col" style="gap: var(--space-sm);">
+            <div class="panel" style="padding: var(--space-sm) var(--space-md); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
+                  <strong style="font-size: var(--text-sm); color: var(--color-ink);">1. VLM 텍스트 추측</strong>
+                  <span class="badge-warn" style="font-size: 0.7rem; padding: 2px 7px;">오차율 가장 높음</span>
+                </div>
+                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">외형·상식 기반 텍스트 추론으로 시각 착시 및 추정 편차가 가장 큼</p>
+              </div>
+              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.72rem;">근거: PAVAS (CVPR 2026), Physically Guided Visual Mass Estimation (IJCAI 2026)</div>
+            </div>
+
+            <div class="panel" style="padding: var(--space-sm) var(--space-md); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
+                  <strong style="font-size: var(--text-sm); color: var(--color-ink);">2. 단순 체적 모델 (α=1.0 일괄 고정)</strong>
+                  <span class="badge-muted" style="font-size: 0.7rem; padding: 2px 7px;">오차 감소·편향 잔존</span>
+                </div>
+                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">3D 기하·밀도 결합으로 VLM 추측 대비 오차가 감소하나, 속 빈 용기·은닉 구조를 고체로 간주해 과대평가 편향 잔존</p>
+              </div>
+              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.72rem;">근거: Image2Mass (CoRL 2017), Physically Guided Visual Mass Estimation (IJCAI 2026)</div>
+            </div>
+
+            <div class="panel panel-accent" style="padding: var(--space-sm) var(--space-md); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
+                  <strong style="font-size: var(--text-sm); color: var(--color-ink);">3. 제안 모델 (m = α · ρ_eff · V)</strong>
+                  <span class="badge-pill" style="font-size: 0.7rem; padding: 2px 7px;">오차율 가장 낮음</span>
+                </div>
+                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">체적(V)·유효 밀도(ρ_eff)·충실도(α, 은닉 0.5) 분리 산출로 구조적 과대평가 편향을 완화하여 오차율을 가장 낮춤</p>
+              </div>
+              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.72rem;">근거: PAVAS (CVPR 2026), Image2Mass (CoRL 2017), IJCAI 2026</div>
             </div>
           </div>
         </div>
