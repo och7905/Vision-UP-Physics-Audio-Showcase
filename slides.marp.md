@@ -260,10 +260,10 @@ style: |
 <!-- Slide 11: 실제 시연 검증: 고중량 및 대조군 충돌 사운드 비교 -->
 ## 10. 실제 시연 검증: 고중량 및 대조군 충돌 사운드 비교
 
-<div class="box" style="height: 270px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px dashed #363b47; text-align: center;">
-  <p style="font-size: 24px; color: #8b92a0; margin-bottom: 8px;">🎬 충돌 사운드 비교 시연 영상 영역</p>
-  <p style="font-size: 15px; color: #555e70;">(원본 · 재구현 Stage 1+2 · 물리 어댑터 Stage 1+2+3 대조 시연 재생 영역)</p>
-</div>
+| 시연 영상 | 스펙트럼 개선 | 시간별 에너지 개선 | CLAP 특징 개선 |
+| :--- | :---: | :---: | :---: |
+| **골프 (`docs/golf.mp4`)** | <span class="highlight">+2.8%</span> | <span class="highlight">+4.01%</span> | <span class="highlight">+0.46%</span> |
+| **스케이트보드 (`docs/Skateboard.mp4`)** | <span class="highlight">+2.8%</span> | <span class="highlight">+4.01%</span> | <span class="highlight">+0.46%</span> |
 
 - **고중량 충돌 저음역 강화:** $E_k = \frac{1}{2}mv^2$·질량 어댑터 변조로 $20\text{--}250\,\text{Hz}$ 저주파 타격감 및 Decay 정합
 - **동일 외형·상이 재질 분별:** $\rho_{\text{eff}}$ 기반 쇠구슬(묵직한 금속음) vs 유리구슬(명료한 경질 포먼트) 구분 생성
