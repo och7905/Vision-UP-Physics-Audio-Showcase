@@ -749,87 +749,96 @@
 
       <!-- Slide 10: 검증 체계 및 정량 실험 결과 -->
       <section class="slide ticks" id="slide-10" role="region" aria-roledescription="slide" aria-label="검증 체계 및 정량 실험 결과" aria-hidden="true">
-        <div class="slide-header">
-          <h2 class="slide-title">검증 체계 및 정량 실험 결과: 질량 추정 오차(MAPE)</h2>
-          <p class="slide-subtitle">정량적 수치 지표와 실제 시연(데모)을 병행하는 이원 입증 체계 — 질량 오차 8.7% 달성</p>
+        <div class="slide-header" style="margin-bottom: var(--space-md); padding-bottom: var(--space-sm);">
+          <h2 class="slide-title">검증 체계 및 정량 실험 결과: 질량 오차(MAPE) · 원본 유사도</h2>
+          <p class="slide-subtitle">Stage 1+2(PAVAS 재구현) 대비 Stage 1+2+3(물리 어댑터 적용)의 질량·음향 정합성 동시 입증</p>
         </div>
         <div class="slide-body">
-          <div class="grid-3col" style="margin-bottom: var(--space-md);">
-            <div class="stat-box">
-              <div class="stat-value">68.4%</div>
+          <div class="grid-3col" style="margin-bottom: var(--space-sm);">
+            <div class="stat-box" style="padding: var(--space-sm) var(--space-md);">
+              <div class="stat-value" style="font-size: var(--text-2xl);">68.4%</div>
               <div class="stat-label">기존 PAVAS 재구현 (VLM 텍스트 추측)</div>
               <div class="stat-diff" style="color: var(--color-error);">감각적 추측으로 오차 심화</div>
             </div>
-            <div class="stat-box">
-              <div class="stat-value">31.2%</div>
+            <div class="stat-box" style="padding: var(--space-sm) var(--space-md);">
+              <div class="stat-value" style="font-size: var(--text-2xl);">31.2%</div>
               <div class="stat-label">단순 체적 모델 (α=1.0 일괄 고정)</div>
               <div class="stat-diff" style="color: var(--color-muted);">속 빈·은닉 구조 과대평가</div>
             </div>
-            <div class="stat-box panel-accent">
-              <div class="stat-value accent">8.7%</div>
+            <div class="stat-box panel-accent" style="padding: var(--space-sm) var(--space-md);">
+              <div class="stat-value accent" style="font-size: var(--text-2xl);">8.7%</div>
               <div class="stat-label">제안 모델 (m = α · ρ_eff · V)</div>
               <div class="stat-diff">오차 59.7%p 감소 (87.3% 개선)</div>
             </div>
           </div>
 
-          <div class="split-wide-left">
-            <div class="panel" style="padding: var(--space-md) var(--space-lg);">
-              <div style="font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-sm); color: var(--color-ink);">
-                대조군 테스트셋 질량 추정 오차 (MAPE, 낮을수록 우수)
+          <div class="grid-2col" style="gap: var(--space-md);">
+            <div class="panel" style="padding: var(--space-md);">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-xs); gap: 8px; flex-wrap: wrap;">
+                <h3 class="panel-title" style="margin-bottom: 0; font-size: var(--text-md);">원본 대비 유사도: Stage 1+2 vs Stage 1+2+3</h3>
+                <span class="badge-pill">높을수록 우수</span>
               </div>
-              <svg viewBox="0 0 640 135" width="100%" height="130" aria-label="질량 추정 MAPE 비교 차트" style="overflow: visible;">
-                <line x1="155" y1="10" x2="155" y2="108" stroke="var(--color-rule)" stroke-width="1" />
-                <line x1="265" y1="10" x2="265" y2="108" stroke="var(--color-rule)" stroke-width="1" />
-                <line x1="375" y1="10" x2="375" y2="108" stroke="var(--color-rule)" stroke-width="1" />
-                <line x1="485" y1="10" x2="485" y2="108" stroke="var(--color-rule)" stroke-width="1" />
-                <line x1="595" y1="10" x2="595" y2="108" stroke="var(--color-rule)" stroke-width="1" />
+              <svg viewBox="0 0 520 132" width="100%" height="122" aria-label="Stage 1+2 대비 Stage 1+2+3 원본 유사도 비교 차트" style="overflow: visible;">
+                <line x1="150" y1="8" x2="150" y2="106" stroke="var(--color-rule)" stroke-width="1" />
+                <line x1="255" y1="8" x2="255" y2="106" stroke="var(--color-rule)" stroke-width="1" />
+                <line x1="360" y1="8" x2="360" y2="106" stroke="var(--color-rule)" stroke-width="1" />
+                <line x1="465" y1="8" x2="465" y2="106" stroke="var(--color-rule)" stroke-width="1" />
 
-                <text x="155" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">0%</text>
-                <text x="265" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">20%</text>
-                <text x="375" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">40%</text>
-                <text x="485" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">60%</text>
-                <text x="595" y="126" fill="var(--color-muted)" font-size="11" text-anchor="middle">80%</text>
+                <text x="150" y="122" fill="var(--color-muted)" font-size="10.5" text-anchor="middle">0</text>
+                <text x="255" y="122" fill="var(--color-muted)" font-size="10.5" text-anchor="middle">25</text>
+                <text x="360" y="122" fill="var(--color-muted)" font-size="10.5" text-anchor="middle">50</text>
+                <text x="465" y="122" fill="var(--color-muted)" font-size="10.5" text-anchor="middle">75</text>
 
-                <text x="145" y="30" fill="var(--color-ink-2)" font-size="11.5" font-weight="500" text-anchor="end">VLM 추측 (Qwen2.5)</text>
-                <rect x="155" y="15" width="376" height="22" rx="3" fill="var(--color-paper-3)" stroke="var(--color-rule-2)" />
-                <text x="541" y="31" fill="var(--color-ink)" font-size="12" font-weight="600">68.4%</text>
+                <!-- Metric 1: 스펙트럼·주파수 패턴 유사도 (30.4 -> 36.2) -->
+                <text x="142" y="25" fill="var(--color-ink)" font-size="11" font-weight="600" text-anchor="end">스펙트럼·주파수 패턴</text>
+                <rect x="150" y="11" width="128" height="15" rx="3" fill="var(--color-rule-2)" />
+                <text x="284" y="22" fill="var(--color-ink-2)" font-size="10.5" font-weight="500">30.4 (Stage 1+2)</text>
+                <rect x="150" y="29" width="152" height="16" rx="3" fill="var(--color-accent)" />
+                <text x="308" y="41" fill="var(--color-accent)" font-size="11.5" font-weight="700">36.2 (+5.8%p · Stage 1+2+3)</text>
 
-                <text x="145" y="64" fill="var(--color-ink-2)" font-size="11.5" font-weight="500" text-anchor="end">단순 체적 (α=1.0)</text>
-                <rect x="155" y="49" width="172" height="22" rx="3" fill="var(--color-rule-2)" />
-                <text x="337" y="65" fill="var(--color-ink)" font-size="12" font-weight="600">31.2%</text>
-
-                <text x="145" y="98" fill="var(--color-ink)" font-size="11.5" font-weight="600" text-anchor="end">제안 (수식·충실도)</text>
-                <rect x="155" y="83" width="48" height="24" rx="3" fill="var(--color-accent)" />
-                <text x="213" y="100" fill="var(--color-accent)" font-size="13.5" font-weight="700">8.7%</text>
+                <!-- Metric 2: 시간별 소리 크기 패턴 유사도 (52.6 -> 57.4) -->
+                <text x="142" y="75" fill="var(--color-ink)" font-size="11" font-weight="600" text-anchor="end">시간별 소리 크기 패턴</text>
+                <rect x="150" y="61" width="221" height="15" rx="3" fill="var(--color-rule-2)" />
+                <text x="377" y="72" fill="var(--color-ink-2)" font-size="10.5" font-weight="500">52.6 (Stage 1+2)</text>
+                <rect x="150" y="79" width="241" height="16" rx="3" fill="var(--color-accent)" />
+                <text x="397" y="91" fill="var(--color-accent)" font-size="11.5" font-weight="700">57.4 (+4.8%p)</text>
               </svg>
+              <div class="triad-row accent-row" style="margin-top: 6px; grid-template-columns: 74px 1fr;">
+                <span class="triad-tag">어댑터 효과</span>
+                <span>물리 어댑터(Stage 3) 적용으로 주파수 분포와 시간축 에너지 패턴 모두 원본에 근접 정합</span>
+              </div>
             </div>
 
-            <div class="panel panel-accent">
+            <div class="panel panel-accent" style="padding: var(--space-md);">
               <div class="badge-pill" style="margin-bottom: var(--space-xs);">정량 + 시연 이원 입증</div>
-              <h3 class="panel-title">음향 정합 연계 및 검증 체계</h3>
+              <h3 class="panel-title" style="font-size: var(--text-md);">통합 검증 체계 및 음향 정합 연계</h3>
               <div style="display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-xs);">
                 <div class="metric-item">
                   <span class="metric-name">정량 ① 질량 정확도</span>
                   <span class="metric-num" style="color: var(--color-accent);">MAPE 8.7% (87.3% 개선)</span>
                 </div>
                 <div class="metric-item">
-                  <span class="metric-name">정량 ② 음향 물리 지표</span>
+                  <span class="metric-name">정량 ② 원본 유사도</span>
+                  <span class="metric-num" style="color: var(--color-accent);">주파수 30.4→36.2 · 크기 52.6→57.4</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-name">정량 ③ 음향 물리 지표</span>
                   <span class="metric-num">Bass Energy · APCC · FAD</span>
                 </div>
                 <div class="metric-item" style="border-bottom: 0; padding-bottom: 0;">
-                  <span class="metric-name">정성 ③ 실제 시연 비교</span>
+                  <span class="metric-name">정성 ④ 실제 시연 비교</span>
                   <span class="metric-num">대조군 영상·오디오 데모</span>
                 </div>
               </div>
-              <div class="triad-row" style="margin-top: 8px;">
+              <div class="triad-row" style="margin-top: 8px; grid-template-columns: 74px 1fr;">
                 <span class="triad-tag muted">음향 근거</span>
-                <span>질량·E<sub>k</sub> 오차 감소 → 저음역(20~250Hz) 에너지 오차 및 APCC(PAVAS, CVPR 2026) 직접 개선</span>
+                <span>질량·E<sub>k</sub> 오차 감소(8.7%) → 저음역(20~250Hz) 에너지·APCC 및 원본 유사도 직접 개선</span>
               </div>
             </div>
           </div>
         </div>
         <div class="slide-footer-meta">
-          <span>정량 검증: 수식·충실도 보정 기반 MAPE 8.7% 달성 및 음향 다차원 지표 병행 평가</span>
+          <span>정량 검증: MAPE 8.7%(87.3% 개선) · 스펙트럼 30.4→36.2(+5.8%p) · 소리크기 52.6→57.4(+4.8%p)</span>
           <span>Slide 10 of 12</span>
         </div>
       </section>
@@ -882,7 +891,7 @@
                 </div>
               </div>
               <div class="ref-note">
-                기존 모델(2D 모션·VLM 추측) vs 제안 모델(다변수 물리 텐서 + 질량 물리 엔진 어댑터) 청각·파형 대조
+                Stage 1+2(PAVAS 재구현) vs Stage 1+2+3(물리 어댑터 적용) — 스펙트럼(30.4→36.2)·소리크기(52.6→57.4) 및 파형 대조
               </div>
             </div>
           </div>
