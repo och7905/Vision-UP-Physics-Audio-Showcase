@@ -7,7 +7,7 @@
 > 본 저장소는 **소스 코드를 포함하지 않는 공식 쇼케이스·문서 아카이브(Showcase Repository)**입니다.  
 > 인터랙티브 웹 발표 자료(`index.html`), 3단 비교 시연 영상(`docs/*.mp4`), 팀 및 오창현(팀장) 공식 최종 보고서 4종만을 엄선하여 수록합니다.
 
-- **웹 발표 자료 (GitHub Pages):** [https://och7905.github.io/Vision-UP_PPT_ver2/](https://och7905.github.io/Vision-UP_PPT_ver2/)
+- **웹 발표 자료 (GitHub Pages):** [https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/](https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/)
 - **초기 베이스라인 코드 저장소:** [https://github.com/KwonKkanu/Vision_up.git](https://github.com/KwonKkanu/Vision_up.git)
 - **팀 노션 아카이브:** [Vision-UP 팀 노션](https://sweltering-coaster-7ce.notion.site/Vision-UP-3d53d40da8ce80ad8507da4457d54cdf)
 
@@ -139,7 +139,7 @@
 > 본 저장소는 `.gitignore`를 통해 소스 코드(`*.py`, `*.ipynb` 등), 학습 데이터·체크포인트, 내부 작업 초안 및 타 팀원 개별 보고서를 제외하고 **쇼케이스 필수 산출물만 관리**합니다.
 
 ```text
-Vision-UP_PPT_ver2/
+Vision-UP-Physics-Audio-Showcase/
 ├── README.md                                  # 프로젝트·팀·오창현 핵심 요약 쇼케이스 문서
 ├── index.html                                 # 인터랙티브 웹 발표 자료 (총 16슬라이드: 본편 12 + 부록 Q&A 4)
 ├── style.css / tokens.css / base.css          # index.html 렌더링 필수 스타일시트
@@ -148,6 +148,7 @@ Vision-UP_PPT_ver2/
     ├── golf.mp4                               # 3단 대조 시연 영상 ① (골프)
     ├── Skateboard.mp4                         # 3단 대조 시연 영상 ② (스케이트보드)
     └── 최종 제출용/
+        ├── Vision-UP-Physics-Audio-Showcase_바로가기.html
         ├── [붙임13] Vision-Up 진로탐색학점제 최종결과보고서(팀별).pdf
         ├── [붙임14] Vision-UP 진로탐색학점제 주차별 활동내용(기말고사용).pdf
         ├── [붙임15] Vision-UP 진로탐색학점제 최종보고서(오창현).pdf
@@ -155,7 +156,7 @@ Vision-UP_PPT_ver2/
 ```
 
 ### 필수 문서 바로가기 (보고서 4종 · 발표 자료 · 시연 영상)
-* **발표 자료 (16슬라이드 HTML):** [`index.html`](./index.html)
+* **웹 발표 자료 (GitHub Pages):** [https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/](https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/) · [바로가기 HTML](./docs/최종%20제출용/Vision-UP-Physics-Audio-Showcase_바로가기.html) · [로컬 원본(`index.html`)](./index.html)
 * **시연 영상 2종:** [`docs/golf.mp4`](./docs/golf.mp4) · [`docs/Skateboard.mp4`](./docs/Skateboard.mp4)
 * **보고서 1 (팀 최종결과보고서):** [`[붙임13] Vision-Up 진로탐색학점제 최종결과보고서(팀별).pdf`](./docs/최종%20제출용/%5B붙임13%5D%20Vision-Up%20진로탐색학점제%20최종결과보고서(팀별).pdf)
 * **보고서 2 (팀·개인 주차별 활동내용):** [`[붙임14] Vision-UP 진로탐색학점제 주차별 활동내용(기말고사용).pdf`](./docs/최종%20제출용/%5B붙임14%5D%20Vision-UP%20진로탐색학점제%20주차별%20활동내용(기말고사용).pdf)
