@@ -1,0 +1,115 @@
+# ==============================================================================
+# Vision-UP Showcase Repository (.gitignore)
+# - 코드·학습 데이터·가중치 및 불필요한 내부 초안/타 팀원 보고서 제외
+# - 필수 포함: README.md, 발표자료(index.html + 필수 CSS), 시연 영상 2종, 보고서 4종(팀·오창현)
+# ==============================================================================
+
+# 1. 내부 초안·프롬프트·메모·보조 문서 (쇼케이스 비노출)
+.hallmark/
+PPT 제작 프롬포트.txt
+PRODUCT.md
+slides.marp.md
+발표대본_및_예상QnA.md
+
+# 2. docs/최종 제출용 내부 불필요 파일 제외 후 필수 보고서 4종(팀 + 오창현)만 허용
+docs/최종 제출용/*
+!docs/최종 제출용/*최종결과보고서(팀별).pdf
+!docs/최종 제출용/*주차별 활동내용(기말고사용).pdf
+!docs/최종 제출용/*최종보고서(오창현).pdf
+!docs/최종 제출용/*활동일지(첨부자료).pdf
+
+# 3. 소스 코드·노트북·스크립트·설정 파일 (코드 없는 정보/쇼케이스 저장소)
+*.py
+*.ipynb
+*.sh
+*.bat
+*.ps1
+*.js
+*.ts
+*.tsx
+*.jsx
+*.json
+*.yaml
+*.yml
+*.toml
+*.ini
+*.cfg
+*.conf
+*.env
+.env*
+src/
+scripts/
+tools/
+tests/
+
+# 4. 모델 가중치·학습 데이터셋·전처리 텐서·오디오/실험 산출물
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.parquet
+*.csv
+*.tsv
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.aac
+*.zip
+*.tar
+*.gz
+*.7z
+models/
+checkpoints/
+weights/
+data/
+datasets/
+tensors/
+outputs/
+results/
+runs/
+logs/
+*.log
+
+# 5. Python / Node / 가상환경 / 캐시
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+node_modules/
+
+# 6. IDE / 에디터 / OS 임시 파일
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+~$*
+
+# 7. 필수 쇼케이스 파일 명시적 보호
+!.gitignore
+!.gitattributes
+!README.md
+!index.html
+!style.css
+!tokens.css
+!base.css
+!docs/
+!docs/golf.mp4
+!docs/Skateboard.mp4
