@@ -107,10 +107,11 @@ desktop.ini
 !.gitignore
 !.gitattributes
 !README.md
-!index.html
-!style.css
-!tokens.css
-!base.css
+!발표자료.html
 !docs/
 !docs/golf.mp4
 !docs/Skateboard.mp4
+!docs/styles/
+!docs/styles/style.css
+!docs/styles/tokens.css
+!docs/styles/base.css
