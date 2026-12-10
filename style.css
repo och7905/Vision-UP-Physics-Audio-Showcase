@@ -399,7 +399,12 @@ body {
 }
 
 .v-table tbody tr:hover td:not(.highlight) {
-  background-color: color-mix(in oklab, var(--color-paper-3) 45%, transparent);
+  background-color: color-mix(in oklab, var(--color-accent) 13%, var(--color-paper-2));
+  color: var(--color-ink);
+}
+
+.v-table tbody tr:hover td.highlight {
+  background-color: color-mix(in oklab, var(--color-accent) 22%, var(--color-paper-2));
 }
 
 .v-table td.highlight {
@@ -1031,6 +1036,66 @@ sub { bottom: -0.2em; }
 }
 :fullscreen .slide-stage {
   padding: 8px 12px;
+}
+
+/* Presenter Hover Spotlight: Works in both Dark & Light mode across all slides */
+.panel,
+.panel-accent,
+.step-node,
+.stat-box,
+.formula-banner,
+.triad-row {
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.panel:not(:has(.panel:hover, .panel-accent:hover, .triad-row:hover, .metric-item:hover)):hover,
+.panel-accent:not(:has(.panel:hover, .panel-accent:hover, .triad-row:hover, .metric-item:hover)):hover,
+.step-node:hover,
+.stat-box:hover,
+.formula-banner:hover {
+  border-color: var(--color-accent);
+  background-color: color-mix(in oklab, var(--color-accent) 11%, var(--color-paper));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent) 32%, transparent), 0 8px 20px -6px color-mix(in oklab, var(--color-accent) 20%, transparent);
+}
+
+.triad-row:hover {
+  border-color: var(--color-accent);
+  background-color: color-mix(in oklab, var(--color-accent) 15%, var(--color-paper-2));
+  color: var(--color-ink);
+}
+
+.metric-item {
+  border-radius: 4px;
+  padding-inline: 6px;
+  margin-inline: -6px;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.metric-item:hover {
+  background-color: color-mix(in oklab, var(--color-accent) 14%, var(--color-paper-2));
+}
+
+.metric-item:hover .metric-name,
+.metric-item:hover .metric-num {
+  color: var(--color-ink);
+}
+
+.diagram-frame svg text {
+  pointer-events: none;
+}
+
+.diagram-frame svg rect:not([width="1104"]) {
+  transition: stroke var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
+}
+
+.diagram-frame svg rect:not([width="1104"]):hover {
+  stroke: var(--color-accent);
+  stroke-width: 2.2px;
+  filter: brightness(1.12);
+}
+
+body.theme-light .diagram-frame svg rect:not([width="1104"]):hover {
+  filter: brightness(0.95);
 }
 
 /* Light Mode SVG & Component Overrides (Bright Projector Halls) */
