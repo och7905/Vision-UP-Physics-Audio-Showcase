@@ -136,6 +136,7 @@
       <button type="button" class="btn-ctrl" id="btn-prev" aria-label="이전 슬라이드">이전</button>
       <span class="deck-counter" id="deck-counter" aria-live="polite">01 / 12</span>
       <button type="button" class="btn-ctrl" id="btn-next" aria-label="다음 슬라이드">다음</button>
+      <button type="button" class="btn-ctrl" id="btn-theme" aria-pressed="false" title="라이트/다크 테마 전환 (단축키: L)">라이트 모드</button>
       <button type="button" class="btn-ctrl-primary" id="btn-fullscreen" aria-label="전체화면 전환">전체화면</button>
     </div>
   </header>
@@ -438,8 +439,8 @@
               <!-- Stage 1: Input Video -->
               <rect x="24" y="210" width="125" height="96" rx="6" fill="#171b22" stroke="#3b4351" />
               <text x="86" y="246" fill="#f3f5f7" font-size="13" font-weight="600" text-anchor="middle">1. 입력 비디오</text>
-              <text x="86" y="268" fill="#9ba3b0" font-size="11" text-anchor="middle">단안 충돌 영상</text>
-              <text x="86" y="286" fill="#9ba3b0" font-size="11" text-anchor="middle">객체·모션 포함</text>
+              <text x="86" y="268" fill="#cdd5e0" font-size="11" text-anchor="middle">단안 충돌 영상</text>
+              <text x="86" y="286" fill="#cdd5e0" font-size="11" text-anchor="middle">객체·모션 포함</text>
 
               <!-- Arrows to Stage 2 branches -->
               <line x1="149" y1="232" x2="195" y2="184" stroke="#5ce68a" stroke-width="1.5" marker-end="url(#arrow-accent)" />
@@ -449,18 +450,18 @@
               <!-- Stage 2: 3 Parallel Observation Modules -->
               <rect x="200" y="148" width="248" height="66" rx="6" fill="#171b22" stroke="#3a6b52" />
               <text x="214" y="170" fill="#5ce68a" font-size="12" font-weight="700">2-A. 3D 기하 적분 (SAM 2 + CUT3R)</text>
-              <text x="214" y="189" fill="#d0d4dc" font-size="11">Convex Hull → 체적 V(m³) &amp; 속도 v</text>
-              <text x="214" y="204" fill="#9ba3b0" font-size="10.5">음향 역할: 기본 주파수·충돌 에너지 E_k=½mv²</text>
+              <text x="214" y="189" fill="#edf1f7" font-size="11">Convex Hull → 체적 V(m³) &amp; 속도 v</text>
+              <text x="214" y="204" fill="#cdd5e0" font-size="10.5">음향 역할: 기본 주파수·충돌 에너지 E_k=½mv²</text>
 
               <rect x="200" y="224" width="248" height="66" rx="6" fill="#171b22" stroke="#3a6b52" />
               <text x="214" y="246" fill="#5ce68a" font-size="12" font-weight="700">2-B. 광학 물성 밀도 (MINC / ViT)</text>
-              <text x="214" y="265" fill="#d0d4dc" font-size="11">유효 밀도 ρ_eff = ∑ (p_k · ρ_k)</text>
-              <text x="214" y="280" fill="#9ba3b0" font-size="10.5">음향 역할: 포먼트 피치·금속/유리 음색 변별</text>
+              <text x="214" y="265" fill="#edf1f7" font-size="11">유효 밀도 ρ_eff = ∑ (p_k · ρ_k)</text>
+              <text x="214" y="280" fill="#cdd5e0" font-size="10.5">음향 역할: 포먼트 피치·금속/유리 음색 변별</text>
 
               <rect x="200" y="300" width="248" height="66" rx="6" fill="#171b22" stroke="#3a6b52" />
               <text x="214" y="322" fill="#5ce68a" font-size="12" font-weight="700">2-C. 구조·충실도 (고정값 전략)</text>
-              <text x="214" y="341" fill="#d0d4dc" font-size="11">α = (S·t)/V · 고체(1.0) · 은닉(0.5)</text>
-              <text x="214" y="356" fill="#9ba3b0" font-size="10.5">음향 역할: 공동 공진·잔향 감쇠(Decay) 제어</text>
+              <text x="214" y="341" fill="#edf1f7" font-size="11">α = (S·t)/V · 고체(1.0) · 은닉(0.5)</text>
+              <text x="214" y="356" fill="#cdd5e0" font-size="10.5">음향 역할: 공동 공진·잔향 감쇠(Decay) 제어</text>
 
               <!-- Arrows to Stage 3 -->
               <line x1="448" y1="181" x2="495" y2="238" stroke="#5ce68a" stroke-width="1.5" marker-end="url(#arrow-accent)" />
@@ -472,10 +473,10 @@
               <text x="602" y="200" fill="#5ce68a" font-size="12.5" font-weight="700" text-anchor="middle">3. 수식 산출 &amp; 정규화 역할</text>
               <rect x="514" y="210" width="177" height="36" rx="4" fill="#0e1915" stroke="#3a6b52" />
               <text x="602" y="233" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">m = α·ρ_eff·V | E_k = ½mv²</text>
-              <text x="602" y="264" fill="#d0d4dc" font-size="11" text-anchor="middle">다변수 물리 텐서 구성</text>
+              <text x="602" y="264" fill="#edf1f7" font-size="11" text-anchor="middle">다변수 물리 텐서 구성</text>
               <text x="602" y="281" fill="#5ce68a" font-size="11" font-weight="600" text-anchor="middle">[V, ρ_eff, α, m, v, E_k]</text>
-              <text x="602" y="302" fill="#9ba3b0" font-size="10.5" text-anchor="middle">m_log = log(1+m) → Z-Score 표준화</text>
-              <text x="602" y="320" fill="#9ba3b0" font-size="10.5" text-anchor="middle">롱테일 완화 · N(0,1) 임베딩 정렬</text>
+              <text x="602" y="302" fill="#cdd5e0" font-size="10.5" text-anchor="middle">m_log = log(1+m) → Z-Score 표준화</text>
+              <text x="602" y="320" fill="#cdd5e0" font-size="10.5" text-anchor="middle">롱테일 완화 · N(0,1) 임베딩 정렬</text>
 
               <line x1="705" y1="258" x2="745" y2="258" stroke="#5ce68a" stroke-width="1.8" marker-end="url(#arrow-accent)" />
 
@@ -484,9 +485,9 @@
               <text x="842" y="212" fill="#5ce68a" font-size="12.5" font-weight="700" text-anchor="middle">4. 질량 물리 엔진 어댑터</text>
               <text x="842" y="230" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle">Δh = γ(z)⊙h + β(z) (QN 제거)</text>
               <line x1="766" y1="242" x2="918" y2="242" stroke="#2f5642" stroke-width="1" />
-              <text x="842" y="262" fill="#d0d4dc" font-size="11" text-anchor="middle">• FiLM/AdaLN 잔차 변조</text>
-              <text x="842" y="280" fill="#d0d4dc" font-size="11" text-anchor="middle">• 동결 DiT 블록 직접 주입</text>
-              <text x="842" y="298" fill="#d0d4dc" font-size="11" text-anchor="middle">• 2스칼라 병목 완전 해소</text>
+              <text x="842" y="262" fill="#edf1f7" font-size="11" text-anchor="middle">• FiLM/AdaLN 잔차 변조</text>
+              <text x="842" y="280" fill="#edf1f7" font-size="11" text-anchor="middle">• 동결 DiT 블록 직접 주입</text>
+              <text x="842" y="298" fill="#edf1f7" font-size="11" text-anchor="middle">• 2스칼라 병목 완전 해소</text>
               <text x="842" y="316" fill="#5ce68a" font-size="10.5" font-weight="600" text-anchor="middle">진폭·저음역·Decay 정밀 변조</text>
 
               <line x1="935" y1="258" x2="968" y2="258" stroke="#5ce68a" stroke-width="1.8" marker-end="url(#arrow-accent)" />
@@ -494,7 +495,7 @@
               <!-- Stage 5: Frozen DiT & Output -->
               <rect x="973" y="200" width="124" height="116" rx="6" fill="#171b22" stroke="#42b870" />
               <text x="1035" y="226" fill="#f3f5f7" font-size="12" font-weight="700" text-anchor="middle">5. 음향 생성 제어</text>
-              <text x="1035" y="246" fill="#d0d4dc" font-size="10.5" text-anchor="middle">동결 MMAudio DiT</text>
+              <text x="1035" y="246" fill="#edf1f7" font-size="10.5" text-anchor="middle">동결 MMAudio DiT</text>
               <text x="1035" y="266" fill="#5ce68a" font-size="10.5" font-weight="600" text-anchor="middle">• 저음역·진폭</text>
               <text x="1035" y="282" fill="#5ce68a" font-size="10.5" font-weight="600" text-anchor="middle">• 포먼트·Decay</text>
               <text x="1035" y="298" fill="#5ce68a" font-size="10.5" font-weight="600" text-anchor="middle">• 바운스 vs 비산음</text>
@@ -824,33 +825,33 @@
               <div>
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">1. VLM 텍스트 추측</strong>
-                  <span class="badge-warn" style="font-size: 0.7rem; padding: 2px 7px;">오차율 가장 높음</span>
+                  <span class="badge-warn" style="font-size: 0.78rem; padding: 2px 7px;">오차율 가장 높음</span>
                 </div>
                 <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">외형·상식 기반 텍스트 추론으로 시각 착시 및 추정 편차가 가장 큼</p>
               </div>
-              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.72rem;">근거: PAVAS (CVPR 2026), Physically Guided Visual Mass Estimation (IJCAI 2026)</div>
+              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.8rem;">근거: PAVAS (CVPR 2026), Physically Guided Visual Mass Estimation (IJCAI 2026)</div>
             </div>
 
             <div class="panel" style="padding: var(--space-sm) var(--space-md); display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">2. 단순 체적 모델 (α=1.0 일괄 고정)</strong>
-                  <span class="badge-muted" style="font-size: 0.7rem; padding: 2px 7px;">오차 감소·편향 잔존</span>
+                  <span class="badge-muted" style="font-size: 0.78rem; padding: 2px 7px;">오차 감소·편향 잔존</span>
                 </div>
                 <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">3D 기하·밀도 결합으로 VLM 추측 대비 오차가 감소하나, 속 빈 용기·은닉 구조를 고체로 간주해 과대평가 편향 잔존</p>
               </div>
-              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.72rem;">근거: Image2Mass (CoRL 2017), Physically Guided Visual Mass Estimation (IJCAI 2026)</div>
+              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.8rem;">근거: Image2Mass (CoRL 2017), Physically Guided Visual Mass Estimation (IJCAI 2026)</div>
             </div>
 
             <div class="panel panel-accent" style="padding: var(--space-sm) var(--space-md); display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">3. 제안 모델 (m = α · ρ_eff · V)</strong>
-                  <span class="badge-pill" style="font-size: 0.7rem; padding: 2px 7px;">오차율 가장 낮음</span>
+                  <span class="badge-pill" style="font-size: 0.78rem; padding: 2px 7px;">오차율 가장 낮음</span>
                 </div>
                 <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">체적(V)·유효 밀도(ρ_eff)·충실도(α, 은닉 0.5) 분리 산출로 구조적 과대평가 편향을 완화하여 오차율을 가장 낮춤</p>
               </div>
-              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.72rem;">근거: PAVAS (CVPR 2026), Image2Mass (CoRL 2017), IJCAI 2026</div>
+              <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.8rem;">근거: PAVAS (CVPR 2026), Image2Mass (CoRL 2017), IJCAI 2026</div>
             </div>
           </div>
         </div>
@@ -952,8 +953,8 @@
               <thead>
                 <tr>
                   <th style="padding: 8px 14px; width: 24%;">측정 항목 (5.53초 영상)</th>
-                  <th style="padding: 8px 14px; width: 25%;">재구현 모델 (GPU)<br><span style="font-weight: 400; color: var(--color-muted); font-size: 0.72rem;">RTX PRO 6000 Blackwell 96GB · FP32 · 25단계</span></th>
-                  <th class="highlight-head" style="padding: 8px 14px; width: 26%;">개선 모델 (CPU · Stage 3 포함)<br><span style="font-weight: 400; color: var(--color-ink-2); font-size: 0.72rem;">Intel Xeon w5-3433 · FP32 · 16스레드</span></th>
+                  <th style="padding: 8px 14px; width: 25%;">재구현 모델 (GPU)<br><span style="font-weight: 400; color: var(--color-muted); font-size: 0.8rem;">RTX PRO 6000 Blackwell 96GB · FP32 · 25단계</span></th>
+                  <th class="highlight-head" style="padding: 8px 14px; width: 26%;">개선 모델 (CPU · Stage 3 포함)<br><span style="font-weight: 400; color: var(--color-ink-2); font-size: 0.8rem;">Intel Xeon w5-3433 · FP32 · 16스레드</span></th>
                   <th style="padding: 8px 14px; width: 25%;">비교 및 해석</th>
                 </tr>
               </thead>
@@ -990,8 +991,8 @@
                 </tr>
               </tbody>
             </table>
-            <p style="margin-top: 6px; font-size: 0.72rem; color: var(--color-muted); max-width: none;">
-              ※ 동일 Windows Server 워크스테이션(RTX PRO 6000 96GB / Intel Xeon w5-3433 · 64GB RAM) 기준 · CPU 측정 시 기존 마스크·질량·속도·3D 물리 입력은 재사용해 해당 전처리 시간은 제외하고 특징 추출·Stage 3 보정(0.036초)·음성 생성·영상 제작을 실행
+            <p style="margin-top: 6px; font-size: 0.8rem; font-weight: 500; color: var(--color-ink-2); max-width: none;">
+              ※ 동일 <strong>Windows Server 워크스테이션(RTX PRO 6000 96GB / Intel Xeon w5-3433 · 64GB RAM)</strong> 기준 · CPU 측정 시 기존 마스크·질량·속도·3D 물리 입력은 재사용해 해당 전처리 시간은 제외하고 특징 추출·<strong>Stage 3 보정(0.036초)</strong>·음성 생성·영상 제작을 실행
             </p>
           </div>
 
@@ -999,7 +1000,7 @@
             <div class="panel panel-accent" style="padding: var(--space-sm) var(--space-md);">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                 <h3 class="panel-title" style="margin-bottom: 0; font-size: var(--text-sm);">장점 (핵심 강점) · CPU 구동성</h3>
-                <span class="badge-pill" style="font-size: 0.68rem; padding: 2px 7px;">GPU 불필요</span>
+                <span class="badge-pill" style="font-size: 0.78rem; padding: 2px 7px;">GPU 불필요</span>
               </div>
               <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.48;">
                 Stage 3 물리 보정(<span class="math-term">0.036초</span>)이 초경량이며, 고가 GPU 클러스터 없이도 <strong>CPU 단독 환경에서 특징 추출·물리 보정·음성 합성까지 정상 동작</strong>함을 실측 입증
@@ -1009,7 +1010,7 @@
             <div class="panel" style="padding: var(--space-sm) var(--space-md);">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                 <h3 class="panel-title" style="margin-bottom: 0; font-size: var(--text-sm);">단점 (Trade-off) · 추론 지연</h3>
-                <span class="badge-warn" style="font-size: 0.68rem; padding: 2px 7px;">비실시간 소요</span>
+                <span class="badge-warn" style="font-size: 0.78rem; padding: 2px 7px;">비실시간 소요</span>
               </div>
               <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.48;">
                 CPU 환경에서는 영상 길이(5.53초) 대비 약 <strong class="math-term">8.57배</strong>(<span class="math-term">47.37초</span>, 전체 <span class="math-term">176.15초</span>)가 소요되어 <strong>실시간 처리가 어려우며</strong>, GPU(<span class="math-term">7.06초</span>) 대비 약 <span class="math-term">6.71배</span> 느림
@@ -1019,7 +1020,7 @@
             <div class="panel" style="padding: var(--space-sm) var(--space-md);">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                 <h3 class="panel-title" style="margin-bottom: 0; font-size: var(--text-sm);">종합 결론 및 향후 계획</h3>
-                <span class="badge-muted" style="font-size: 0.68rem; padding: 2px 7px;">경량 확장</span>
+                <span class="badge-muted" style="font-size: 0.78rem; padding: 2px 7px;">경량 확장</span>
               </div>
               <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.48;">
                 <strong>근거 기반 물리 엔진</strong>(MAPE <span class="math-term">8.7%</span> · 유사도 <span class="math-term">36.2/57.4</span>)과 <strong>CPU 구동성</strong> 동시 확보 → 향후 양자화·특징 추출 최적화로 모바일·엣지 확장 추진
@@ -1193,7 +1194,7 @@
           <p class="slide-subtitle">심사위원 질의 시 수식별 음향 제어 역할, 기존 PAVAS 대비 개선점, 이론·논문 근거를 즉시 확인하기 위한 총괄표</p>
         </div>
         <div class="slide-body">
-          <table class="v-table" style="font-size: 0.78rem;">
+          <table class="v-table" style="font-size: 0.82rem;">
             <thead>
               <tr>
                 <th style="width: 21%; padding: 8px 12px;">수식 / 모듈명</th>
@@ -1259,19 +1260,50 @@
 
   <script>
     (function () {
+      const stage = document.querySelector('.slide-stage');
+      const deck = document.querySelector('.slide-deck');
       const slides = document.querySelectorAll('.slide');
       const counter = document.getElementById('deck-counter');
       const progressBar = document.getElementById('deck-progress');
       const btnPrev = document.getElementById('btn-prev');
       const btnNext = document.getElementById('btn-next');
+      const btnTheme = document.getElementById('btn-theme');
       const btnFullscreen = document.getElementById('btn-fullscreen');
       const blankScreen = document.getElementById('deck-blank-screen');
       let currentIndex = 0;
       const totalSlides = slides.length;
 
+      function fitSlideToViewport() {
+        if (!stage || !deck) return;
+        const activeSlide = document.querySelector('.slide.active');
+        if (!activeSlide) return;
+
+        if (window.innerWidth <= 960) {
+          deck.style.width = '';
+          deck.style.transform = '';
+          return;
+        }
+
+        const isFull = !!document.fullscreenElement;
+        deck.style.width = '1360px';
+        deck.style.transform = 'none';
+        deck.style.transformOrigin = 'center center';
+
+        const availW = Math.max(320, stage.clientWidth - (isFull ? 16 : 32));
+        const availH = Math.max(240, stage.clientHeight - (isFull ? 14 : 20));
+        const naturalW = activeSlide.offsetWidth || 1360;
+        const naturalH = activeSlide.offsetHeight || 740;
+        const scale = Math.min(availW / naturalW, availH / naturalH);
+
+        deck.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      }
+
       function updateSlide(index) {
         const target = Math.max(0, Math.min(index, totalSlides - 1));
-        if (target === currentIndex && slides[currentIndex].classList.contains('active')) return;
+        if (target === currentIndex && slides[currentIndex].classList.contains('active')) {
+          fitSlideToViewport();
+          return;
+        }
         
         slides.forEach(function (slide, idx) {
           if (idx === target) {
@@ -1292,6 +1324,7 @@
         btnPrev.disabled = (currentIndex === 0);
         btnNext.disabled = (currentIndex === totalSlides - 1);
         if (blankScreen) blankScreen.classList.remove('active');
+        fitSlideToViewport();
       }
 
       function toggleFullscreen() {
@@ -1299,6 +1332,14 @@
           document.documentElement.requestFullscreen().catch(function () {});
         } else {
           document.exitFullscreen().catch(function () {});
+        }
+      }
+
+      function toggleTheme() {
+        const isLight = document.body.classList.toggle('theme-light');
+        if (btnTheme) {
+          btnTheme.textContent = isLight ? '다크 모드' : '라이트 모드';
+          btnTheme.setAttribute('aria-pressed', isLight ? 'true' : 'false');
         }
       }
 
@@ -1315,6 +1356,20 @@
       });
 
       btnFullscreen.addEventListener('click', toggleFullscreen);
+      if (btnTheme) {
+        btnTheme.addEventListener('click', toggleTheme);
+      }
+
+      window.addEventListener('resize', fitSlideToViewport);
+      document.addEventListener('fullscreenchange', function () {
+        if (btnFullscreen) {
+          btnFullscreen.textContent = document.fullscreenElement ? '창 모드' : '전체화면';
+        }
+        requestAnimationFrame(fitSlideToViewport);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitSlideToViewport).catch(function () {});
+      }
 
       if (blankScreen) {
         blankScreen.addEventListener('click', function () {
@@ -1353,6 +1408,9 @@
         } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
           toggleFullscreen();
+        } else if ((e.key === 'l' || e.key === 'L') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          toggleTheme();
         }
       });
 

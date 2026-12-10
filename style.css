@@ -196,6 +196,20 @@ body {
   width: 100%;
   max-width: var(--slide-max-width);
   position: relative;
+  flex-shrink: 0;
+}
+
+@media (min-width: 60.01rem) {
+  body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .slide-stage {
+    min-height: 0;
+    overflow: hidden;
+    padding-block: var(--space-sm);
+    padding-inline: var(--space-md);
+  }
 }
 
 .slide {
@@ -263,13 +277,15 @@ body {
   font-weight: 550;
   color: var(--color-ink);
   letter-spacing: var(--tracking-display);
+  max-width: none;
+  line-height: 1.18;
 }
 
 .slide-subtitle {
   font-size: var(--text-md);
   color: var(--color-ink-2);
   margin-top: var(--space-xs);
-  max-width: 80ch;
+  max-width: none;
   line-height: 1.5;
 }
 
@@ -286,10 +302,10 @@ body {
   justify-content: space-between;
   margin-top: var(--space-lg);
   padding-top: var(--space-sm);
-  border-top: var(--rule-hair) solid var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
   font-size: var(--text-xs);
   font-weight: 500;
-  color: var(--color-muted);
+  color: var(--color-ink-2);
 }
 
 /* Grids and Panels */
@@ -315,7 +331,7 @@ body {
   padding: var(--space-lg);
   background-color: var(--color-paper);
   color: var(--color-ink);
-  border: var(--rule-hair) solid var(--color-rule);
+  border: 1.5px solid var(--color-rule-2);
   border-radius: var(--radius-card);
   min-width: 0;
   overflow-wrap: break-word;
@@ -323,8 +339,8 @@ body {
 
 /* Bolder panel accent: Confident hairline and rich contrast background */
 .panel-accent {
-  border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 35%, var(--color-rule-2));
-  background-color: color-mix(in oklab, var(--color-accent) 6%, var(--color-paper));
+  border: 1.5px solid color-mix(in oklab, var(--color-accent) 55%, var(--color-rule-2));
+  background-color: color-mix(in oklab, var(--color-accent) 8%, var(--color-paper));
   color: var(--color-ink);
 }
 
@@ -347,7 +363,7 @@ body {
   border-collapse: collapse;
   font-size: var(--text-sm);
   background-color: var(--color-paper);
-  border: var(--rule-hair) solid var(--color-rule-2);
+  border: 1.5px solid var(--color-rule-2);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
@@ -369,7 +385,7 @@ body {
 
 .v-table td {
   padding: var(--space-md);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
   color: var(--color-ink-2);
   line-height: 1.5;
 }
@@ -597,6 +613,7 @@ body {
 
 .ref-note {
   font-size: var(--text-xs);
+  font-weight: 500;
   color: var(--color-muted);
   line-height: 1.5;
   padding-top: var(--space-xs);
@@ -645,12 +662,12 @@ body {
   display: inline-block;
   padding: 2px 6px;
   border-radius: 4px;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-align: center;
-  background-color: color-mix(in oklab, var(--color-accent) 15%, var(--color-paper));
+  background-color: color-mix(in oklab, var(--color-accent) 18%, var(--color-paper));
   color: var(--color-accent);
-  border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 35%, transparent);
+  border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 45%, transparent);
 }
 
 .triad-tag.muted {
@@ -674,7 +691,7 @@ body {
 /* Math Terminology & Sub/Superscripts */
 .math-term {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-accent);
   letter-spacing: 0.02em;
 }
@@ -905,6 +922,7 @@ sub { bottom: -0.2em; }
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
+    transform: none !important;
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
@@ -981,6 +999,91 @@ sub { bottom: -0.2em; }
   .panel {
     break-inside: avoid !important;
   }
+}
+
+/* Projector Fullscreen Optimization: Maximize slide area & float controls */
+:fullscreen .deck-chrome {
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  left: auto;
+  width: auto;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule-2);
+  background-color: color-mix(in oklab, var(--color-paper-2) 86%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 0.22;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+:fullscreen .deck-chrome:hover,
+:fullscreen .deck-chrome:focus-within {
+  opacity: 1;
+}
+:fullscreen .deck-identity {
+  display: none;
+}
+:fullscreen .btn-ctrl,
+:fullscreen .btn-ctrl-primary {
+  min-height: 32px;
+  padding-inline: 12px;
+  font-size: var(--text-xs);
+}
+:fullscreen .slide-stage {
+  padding: 8px 12px;
+}
+
+/* Light Mode SVG & Component Overrides (Bright Projector Halls) */
+body.theme-light .diagram-frame {
+  background-color: #f8fafc;
+  border-color: var(--color-rule-2);
+}
+body.theme-light svg rect[fill="#181c22"],
+body.theme-light svg rect[fill="#12151a"],
+body.theme-light svg rect[fill="#171b22"] {
+  fill: #ffffff;
+  stroke: #64748b;
+}
+body.theme-light svg rect[fill="#23191a"] {
+  fill: #fef2f2;
+  stroke: #dc2626;
+}
+body.theme-light svg rect[fill="#101816"],
+body.theme-light svg rect[fill="#14241e"],
+body.theme-light svg rect[fill="#0e1915"],
+body.theme-light svg rect[fill="#182b22"] {
+  fill: #ecfdf5;
+  stroke: #059669;
+}
+body.theme-light svg text[fill="#ffffff"],
+body.theme-light svg text[fill="#f3f5f7"],
+body.theme-light svg text[fill="#edf1f7"] {
+  fill: #0f172a;
+}
+body.theme-light svg text[fill="#cdd5e0"],
+body.theme-light svg text[fill="#b4bcc8"],
+body.theme-light svg text[fill="#9ea7b5"] {
+  fill: #334155;
+}
+body.theme-light svg text[fill="#5ce68a"] {
+  fill: #047857;
+}
+body.theme-light svg text[fill="#e08078"],
+body.theme-light svg text[fill="#e8a29c"] {
+  fill: #b91c1c;
+}
+body.theme-light svg line[stroke="#5ce68a"],
+body.theme-light svg path[fill="#5ce68a"] {
+  stroke: #059669;
+  fill: #059669;
+}
+body.theme-light svg line[stroke="#7c8594"],
+body.theme-light svg path[fill="#7c8594"] {
+  stroke: #475569;
+  fill: #475569;
+}
+body.theme-light svg line[stroke="#2f5642"] {
+  stroke: #a7f3d0;
 }
 
 /* Windows High Contrast / Accessibility Hardening */
