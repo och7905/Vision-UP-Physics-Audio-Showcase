@@ -115,3 +115,6 @@ desktop.ini
 !docs/styles/style.css
 !docs/styles/tokens.css
 !docs/styles/base.css
+!docs/발표대본/
+!docs/발표대본/전체_발표대본.html
+!docs/발표대본/큐카드.html

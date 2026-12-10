@@ -221,7 +221,7 @@
             <div class="panel">
               <div class="badge-muted" style="margin-bottom: var(--space-xs);">기존 Video-to-Audio 한계</div>
               <h3 class="panel-title">2D 픽셀 모션 의존 (MMAudio)</h3>
-              <p class="panel-desc">영상 프레임의 <span class="math-term">2D</span> 픽셀 움직임에만 의존해 사운드를 생성하므로, 충돌 순간 물체의 실제 관성(질량)과 재질별 고유 음향 차이를 반영하지 못합니다.</p>
+              <p class="panel-desc"><span class="math-term">2D</span> 픽셀 움직임에만 의존해 <strong>물체 관성(질량)과 재질별 고유 음향 차이</strong>를 반영하지 못함</p>
               <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule);">
                 <div class="metric-item">
                   <span class="metric-name">물리적 질량·관성 반영</span>
@@ -243,13 +243,13 @@
               <h3 class="panel-title">3대 구조적 한계 및 미비점</h3>
               <div style="margin-top: var(--space-xs); display: flex; flex-direction: column; gap: var(--space-xs);">
                 <div class="panel" style="padding: var(--space-sm);">
-                  <strong>1. 확률적 VLM 텍스트 추측(Guesswork):</strong> Qwen2.5-VL 상식 질의로 외형 유사·재질 상이 물체(쇠구슬 vs 유리구슬 <span class="math-term">3.14배</span> 밀도차)와 빈 캔 질량을 오판합니다.
+                  <strong>1. 확률적 VLM 텍스트 추측:</strong> Qwen2.5-VL 상식 추론으로 외형 유사·상이 재질(<strong>쇠·유리 <span class="math-term">3.14배</span> 밀도차</strong>) 및 빈 캔 질량 오판
                 </div>
                 <div class="panel" style="padding: var(--space-sm);">
-                  <strong>2. QN 모듈 및 <span class="math-term">2개 스칼라</span>(m, v) 제약:</strong> QN 구조와 단순 스칼라 2개만 주입해 체적·밀도·충실도 등 다차원 물리 맥락 전달에 한계가 있습니다.
+                  <strong>2. QN 모듈 · <span class="math-term">2개 스칼라</span>(m, v) 제약:</strong> 불투명한 QN과 단순 2스칼라 주입으로 체적·밀도·충실도 맥락 손실
                 </div>
                 <div class="panel" style="padding: var(--space-sm);">
-                  <strong>3. 3D 점군 체적(<span class="math-term">V</span>) 정보 미활용:</strong> 속도(v) 계산용 CUT3R 3D 점군을 복원하고도 입체 부피(V)는 산출하지 않고 폐기합니다.
+                  <strong>3. 3D 점군 체적(<span class="math-term">V</span>) 미활용:</strong> 속도(v)용 CUT3R 3D 점군을 복원하고도 <strong>입체 부피(V)는 산출 없이 폐기</strong>
                 </div>
               </div>
             </div>
@@ -592,15 +592,15 @@
               <div class="triad-list">
                 <div class="triad-row accent-row">
                   <span class="triad-tag">음향 역할</span>
-                  <span>어댑터 변조를 통해 충돌 <strong>초기 진폭(Peak Amplitude)</strong>과 <strong>저음역(20~250 Hz) 임팩트 에너지</strong> 크기를 결정하고 묵직한 타격감 제어</span>
+                  <span><strong>초기 진폭(Peak)</strong> · <strong>저음역(20~250 Hz) 임팩트 에너지</strong> 결정 → 묵직한 타격감 제어</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">기여·개선</span>
-                  <span>VLM 텍스트 추측의 외형 착시 해소, 대조군 질량 오차(MAPE) <strong>68.4% → 8.7%</strong>(87.3% 개선), 인자별 역산 투명성 확보</span>
+                  <span>VLM 외형 착시 해소 · 질량 오차(MAPE) <strong>68.4% → 8.7%</strong>(87.3% 개선) · 역산 투명성 확보</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">이론·근거</span>
-                  <span>고전 강체 역학(m=ρV), <strong>Image2Mass</strong>(Standley et al., CoRL 2017), <strong>Physically Guided Visual Mass Estimation</strong>(IJCAI)</span>
+                  <span>고전 강체 역학(m=ρV), <strong>Image2Mass</strong>(CoRL 2017), <strong>Physically Guided Visual Mass Estimation</strong>(IJCAI)</span>
                 </div>
               </div>
             </div>
@@ -613,15 +613,15 @@
               <div class="triad-list">
                 <div class="triad-row accent-row">
                   <span class="triad-tag">음향 역할</span>
-                  <span>충돌 순간의 운동에너지 크기에 따라 <strong>잔향 감쇠(Decay) 곡선 길이</strong> 및 <strong>단일 바운스 vs 파편 비산음</strong> 발현 패턴 분기 제어</span>
+                  <span>운동에너지 비례 <strong>잔향 감쇠(Decay) 길이</strong> · <strong>단일 바운스 vs 파편 비산음</strong> 분기 제어</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">기여·개선</span>
-                  <span>정적 질량만으로는 구분 못 하는 고속·저속 낙하 음량 편차를 보정해 영상-음향 역학 상관도(APCC) 향상</span>
+                  <span>동일 질량 내 <strong>고·저속 낙하 음량 편차</strong> 보정 → 영상-음향 역학 상관도(APCC) 향상</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">이론·근거</span>
-                  <span>충격량-운동량 원리(F = m·Δv/Δt, 음향 방사 파워 ∝ 충격 에너지), <strong>PAVAS</strong>(CVPR 2026 · VGG-Impact/APCC)</span>
+                  <span>충격량-운동량 원리(F=m·Δv/Δt), <strong>PAVAS</strong>(CVPR 2026 · VGG-Impact/APCC)</span>
                 </div>
               </div>
             </div>
@@ -646,19 +646,19 @@
                 <h3 class="panel-title" style="margin-bottom: 0;">3D 기하 체적 적분</h3>
                 <span class="formula-chip">V (Convex Hull)</span>
               </div>
-              <p class="panel-desc" style="font-size: var(--text-xs); margin-bottom: 6px;">SAM 2 객체 마스크 → CUT3R 카메라 좌표계 3D 점군 역투영 → Open3D 볼록 껍질 폐곡면 체적(<span class="math-term">m³</span>) 정량 적분</p>
+              <p class="panel-desc" style="font-size: var(--text-xs); margin-bottom: 6px;"><strong>SAM 2</strong> 마스크 → <strong>CUT3R</strong> 3D 점군 역투영 → <strong>Open3D</strong> Convex Hull 체적(<span class="math-term">m³</span>) 정량 적분</p>
               <div class="triad-list">
                 <div class="triad-row accent-row">
                   <span class="triad-tag">음향 역할</span>
-                  <span>물체 입체 크기에 연동되는 <strong>기본 공명 진동수</strong>와 <strong>저주파 대역폭(Bass Bandwidth)</strong> 스케일링 제어</span>
+                  <span>입체 크기 연동 <strong>기본 공명 진동수</strong> · <strong>저주파 대역폭(Bass Bandwidth)</strong> 스케일링 제어</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">기여·개선</span>
-                  <span>속도 추출 후 폐기되던 CUT3R 점군을 재활용하여 단안 영상의 원근 왜곡·크기 착시 제거</span>
+                  <span>폐기되던 CUT3R 점군 재활용 → <strong>단안 원근 왜곡·크기 착시</strong> 제거</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">이론·근거</span>
-                  <span>다면체 발산정리 기반 메쉬 체적 적분 및 음향학의 복사체 크기-공진 주파수 반비례 원리</span>
+                  <span>다면체 발산정리 메쉬 체적 적분 · 음향 복사체 크기-공진 주파수 반비례 원리</span>
                 </div>
               </div>
             </div>
@@ -676,15 +676,15 @@
               <div class="triad-list">
                 <div class="triad-row accent-row">
                   <span class="triad-tag">음향 역할</span>
-                  <span><strong>내부 공동 공진(Cavity Resonance)</strong>, <strong>잔향 감쇠(Decay) 곡선</strong>, 꽉 찬 둔탁음 vs 빈 캔 고차 공명음 구분 제어</span>
+                  <span><strong>내부 공동 공진(Cavity Resonance)</strong> · <strong>Decay 곡선</strong> 제어 (고체 둔탁음 vs 빈 캔 공명음)</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">기여·개선</span>
-                  <span>가변 추측의 분산 폭증 및 빈 용기 과대평가(31.2% → 8.7%) 해소 · 은닉 0.5 고정으로 극단(0/1) 편향 억제</span>
+                  <span>가변 추측 분산·<strong>빈 용기 과대평가(31.2% → 8.7%)</strong> 해소 · 극단(0/1) 편향 억제</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">이론·근거</span>
-                  <span>박막 껍질 근사(m_shell=ρ·S·t), 헬름홀츠·쉘 음향 공명 원리, 결정이론적 <strong>Minimax 대칭 중간값(0.5)</strong> 오차 상한 최소화</span>
+                  <span>박막 껍질 근사(m_shell=ρ·S·t) · 쉘 음향 공명 · <strong>Minimax 대칭 중간값(0.5)</strong> 오차 최소화</span>
                 </div>
               </div>
             </div>
@@ -718,11 +718,11 @@
               <div class="triad-list">
                 <div class="triad-row accent-row">
                   <span class="triad-tag">음향 역할</span>
-                  <span>재질별 <strong>포먼트(Formant) 피치·스펙트럼 밝기·금속성 배음</strong> 조율</span>
+                  <span>재질별 <strong>포먼트(Formant) 피치 · 스펙트럼 밝기 · 금속 배음</strong> 조율</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">기여·근거</span>
-                  <span>쇠·유리 <strong>3.14배</strong> 밀도차 변별 · 경계 오차 완충 | <strong>MINC</strong>(CVPR 2015), 탄성파-음색 원리</span>
+                  <span>쇠·유리 <strong>3.14배</strong> 밀도차 변별 · 경계 오차 완충 | <strong>MINC</strong>(CVPR 2015)</span>
                 </div>
               </div>
             </div>
@@ -733,16 +733,16 @@
                 <span class="formula-chip">Δh = γ(z)⊙h + β(z)</span>
               </div>
               <div style="font-size: 0.75rem; color: var(--color-ink-2); margin-bottom: 4px;">
-                기존 2스칼라 <span style="color: var(--color-muted);">[m_VLM, v]</span> → <span class="math-term">[V, ρ_eff, α, m, v, E_k]</span> 확장
+                2스칼라 <span style="color: var(--color-muted);">[m_VLM, v]</span> → <span class="math-term">[V, ρ_eff, α, m, v, E_k]</span> 확장
               </div>
               <div class="triad-list">
                 <div class="triad-row accent-row">
                   <span class="triad-tag">음향 역할</span>
-                  <span>DiT 블록별 <strong>진폭·저음역·포먼트·Decay 곡선</strong> 동시 변조</span>
+                  <span>DiT 블록별 <strong>진폭 · 저음역 · 포먼트 · Decay 곡선</strong> 동시 변조</span>
                 </div>
                 <div class="triad-row">
                   <span class="triad-tag muted">기여·근거</span>
-                  <span>QN 제거·2스칼라 병목 해소 | <strong>FiLM</strong>(AAAI 2018), <strong>DiT AdaLN</strong>(ICCV 2023)</span>
+                  <span>QN 제거 · 2스칼라 병목 해소 | <strong>FiLM</strong>(AAAI 2018), <strong>DiT AdaLN</strong>(ICCV 2023)</span>
                 </div>
               </div>
             </div>
@@ -813,7 +813,7 @@
               </svg>
               <div class="triad-row accent-row" style="margin-top: 6px; grid-template-columns: 74px 1fr;">
                 <span class="triad-tag">어댑터 효과</span>
-                <span>물리 어댑터(Stage 3) 적용으로 주파수 분포와 시간축 에너지(강약) 패턴 모두 원본에 근접 정합</span>
+                <span>Stage 3 물리 어댑터로 <strong>주파수 분포 · 시간축 에너지(강약) 패턴</strong> 모두 원본 정합</span>
               </div>
             </div>
 
@@ -840,7 +840,7 @@
               </div>
               <div class="triad-row" style="margin-top: 8px; grid-template-columns: 74px 1fr;">
                 <span class="triad-tag muted">음향 근거</span>
-                <span>질량·E<sub>k</sub> 오차 감소(8.7%) → 저음역(20~250Hz) 에너지 오차 및 APCC·원본 유사도 직접 개선</span>
+                <span>질량·E<sub>k</sub> 오차(8.7%) 감소 → <strong>저음역(20~250Hz) · APCC · 유사도</strong> 직접 개선</span>
               </div>
             </div>
           </div>
@@ -852,7 +852,7 @@
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">1. VLM 텍스트 추측</strong>
                   <span class="badge-warn" style="font-size: 0.78rem; padding: 2px 7px;">MAPE 68.4% · 오차 가장 높음</span>
                 </div>
-                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">외형·상식 기반 텍스트 추론으로 시각 착시 및 추정 편차가 가장 큼</p>
+                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">외형·상식 텍스트 추론 → <strong>시각 착시 및 추정 편차 최대</strong></p>
               </div>
               <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.8rem;">근거: PAVAS (CVPR 2026), Physically Guided Visual Mass Estimation (IJCAI 2026)</div>
             </div>
@@ -863,7 +863,7 @@
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">2. 단순 체적 모델 (α=1.0 일괄 고정)</strong>
                   <span class="badge-muted" style="font-size: 0.78rem; padding: 2px 7px;">MAPE 31.2% · 편향 잔존</span>
                 </div>
-                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">3D 기하·밀도 결합으로 VLM 추측 대비 오차가 감소하나, 속 빈 용기·은닉 구조를 고체로 간주해 과대평가 편향 잔존</p>
+                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">3D 체적·밀도 결합으로 오차 감소, 단 <strong>빈 용기·은닉 고체 과대평가</strong> 잔존</p>
               </div>
               <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.8rem;">근거: Image2Mass (CoRL 2017), Physically Guided Visual Mass Estimation (IJCAI 2026)</div>
             </div>
@@ -874,7 +874,7 @@
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">3. 제안 모델 (m = α · ρ_eff · V)</strong>
                   <span class="badge-pill" style="font-size: 0.78rem; padding: 2px 7px;">MAPE 8.7% · 87.3% 개선</span>
                 </div>
-                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">체적(V)·유효 밀도(ρ_eff)·충실도(α, 은닉 0.5) 분리 산출로 구조적 과대평가 편향을 완화하여 오차율을 가장 낮춤</p>
+                <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">체적(V)·유효 밀도(ρ_eff)·충실도(α, 은닉 0.5) 분리 → <strong>과대평가 편향 완화</strong></p>
               </div>
               <div class="ref-note" style="margin-top: 6px; padding-top: 5px; font-size: 0.8rem;">근거: PAVAS (CVPR 2026), Image2Mass (CoRL 2017), IJCAI 2026</div>
             </div>

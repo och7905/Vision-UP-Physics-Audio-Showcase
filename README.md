@@ -168,6 +168,9 @@ Vision-UP-Physics-Audio-Showcase/
     │   ├── style.css
     │   ├── tokens.css
     │   └── base.css
+    ├── 발표대본/                              # 발표용 웹 대본 및 현장 큐카드
+    │   ├── 전체_발표대본.html
+    │   └── 큐카드.html
     └── 최종 제출용/
         ├── Vision-UP-Physics-Audio-Showcase_바로가기.html
         ├── [붙임13] Vision-Up 진로탐색학점제 최종결과보고서(팀별).pdf
@@ -182,6 +185,7 @@ Vision-UP-Physics-Audio-Showcase/
 
 ### 필수 문서 바로가기 (보고서 4종 · 발표 자료 · 시연 영상)
 * **웹 발표 자료 (GitHub Pages):** [https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/](https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/) · [바로가기 HTML](./docs/최종%20제출용/Vision-UP-Physics-Audio-Showcase_바로가기.html) · [로컬 원본(`발표자료.html`)](./발표자료.html)
+* **발표 대본 · 큐카드:** [`전체_발표대본.html`](./docs/발표대본/전체_발표대본.html) · [`큐카드.html`](./docs/발표대본/큐카드.html)
 * **시연 영상 2종:** [`docs/golf.mp4`](./docs/golf.mp4) · [`docs/Skateboard.mp4`](./docs/Skateboard.mp4)
 * **보고서 1 (팀 최종결과보고서):** [`[붙임13] Vision-Up 진로탐색학점제 최종결과보고서(팀별).pdf`](./docs/최종%20제출용/%5B붙임13%5D%20Vision-Up%20진로탐색학점제%20최종결과보고서(팀별).pdf)
 * **보고서 2 (팀·개인 주차별 활동내용):** [`[붙임14] Vision-UP 진로탐색학점제 주차별 활동내용(기말고사용).pdf`](./docs/최종%20제출용/%5B붙임14%5D%20Vision-UP%20진로탐색학점제%20주차별%20활동내용(기말고사용).pdf)

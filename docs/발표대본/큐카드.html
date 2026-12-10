@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision-UP 발표 큐카드 (모바일·인쇄용)</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --card: #171d24;
+      --border: #2e3846;
+      --ink: #f4f7fb;
+      --muted: #b8c4d4;
+      --accent: #4ade80;
+      --warn: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.15rem; color: var(--accent); }
+    .keys { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+    .key {
+      background: #0b0e12;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .card.highlight { border-color: var(--accent); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .num { color: var(--accent); }
+    .time { color: var(--muted); font-weight: 500; font-size: 0.78rem; }
+    .line { margin: 0 0 6px; font-size: 0.88rem; }
+    .kw {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(74, 222, 128, 0.08);
+      border-radius: 4px;
+      padding: 3px 6px;
+    }
+    .qa-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+    .qa-box h2 { margin: 0 0 8px; font-size: 0.98rem; color: var(--accent); }
+    .qa-box ul { margin: 0; padding-left: 18px; }
+    .qa-box li { margin-bottom: 4px; }
+    @media print {
+      body { background: #fff; color: #111; padding: 8px; }
+      header, .card, .qa-box { background: #fff; border-color: #999; }
+      h1, .num, .kw, .qa-box h2 { color: #047857; }
+      .time, .keys { color: #333; }
+      .key { background: #f3f4f6; color: #111; border-color: #999; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+        <h1 style="margin:0;">Vision-UP 발표 큐카드 (총 7분 30초 · 본편 1~12장)</h1>
+        <div style="display:flex; gap:6px;">
+          <a href="./전체_발표대본.html" style="background:var(--accent); color:#0b1116; text-decoration:none; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:700;">전체 대본 보기</a>
+          <button type="button" onclick="window.print()" style="background:#0b0e12; color:var(--ink); border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; cursor:pointer;">인쇄/PDF</button>
+        </div>
+      </div>
+      <div class="keys">
+        <span class="key">F 전체화면</span>
+        <span class="key">L 라이트/다크</span>
+        <span class="key">M 목차/부록 점프</span>
+        <span class="key">Space 영상 재생/정지(11장)</span>
+        <span class="key">휠 / → 다음</span>
+        <span class="key">B 블랙아웃</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><span class="num">01 표지</span><span class="time">0:25</span></div>
+        <p class="line">AIONE+ 팀장 오창현. 영상 속 물리 착시를 <strong>수식·초경량 어댑터</strong>로 해결한 연구입니다.</p>
+        <div class="kw">포인트: 핵심 한 줄로 빠르게 통과</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="num">02 문제 정의</span><span class="time">0:45</span></div>
+        <p class="line">기존 AI는 2D 픽셀 의존. PAVAS는 VLM 추측·QN·3D 부피 폐기라는 3대 한계.</p>
+        <div class="kw">숫자: 쇠·유리 3.14배 · 2스칼라 · 부피 폐기</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="num">03 패러다임 비교</span><span class="time">0:40</span></div>
+        <p class="line">텍스트 추측 → <strong>수식 정량 산출</strong>, QN 제거 → <strong>어댑터</strong>, 2스칼라 → <strong>6차원 텐서</strong>.</p>
+        <div class="kw">동작: 우측 초록 열 위→아래 짚기</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="num">04 로드맵·환경</span><span class="time">0:45</span></div>
+        <p class="line">H100 2~8장 대신 단일 <strong>Windows Server 96GB(1/2~1/8 자원)</strong>에서 10% 학습 완료.</p>
+        <div class="kw">숫자: RTX PRO 6000 96GB · 1/2~1/8 · 10%</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="num">05 파이프라인 SVG</span><span class="time">0:45</span></div>
+        <p class="line">위(QN) 제거 → 3갈래 관측(체적·밀도·충실도) → 수식·정규화 → DiT 잔차 변조.</p>
+        <div class="kw">동작: SVG 2-A/B/C → 3 → 4 → 5 순서</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="num">06 성과① 경량화</span><span class="time">0:30</span></div>
+        <p class="line">① 10% 재구현 완료, ② QN 제거·어댑터 결합, ③ 백본 동결로 경량·실용성 확보.</p>
+        <div class="kw">동작: 카드 3장 왼쪽→오른쪽</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="num">07 성과② 질량·Ek</span><span class="time">0:35</span></div>
+        <p class="line"><strong>질량 m</strong>은 저음 타격 크기, <strong>운동에너지 Ek</strong>는 잔향 길이·바운스 분기 제어.</p>
+        <div class="kw">키워드: 20~250 Hz · Decay · CoRL/IJCAI/CVPR</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="num">08 기법① 체적·0.5</span><span class="time">0:35</span></div>
+        <p class="line">버리던 3D 점군으로 체적 적분. 모르는 내부는 <strong>은닉 0.5 고정</strong>으로 빈 캔 과장 차단.</p>
+        <div class="kw">키워드: CUT3R 재활용 · 은닉 0.5 · Minimax</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="num">09 기법② 밀도·어댑터</span><span class="time">0:30</span></div>
+        <p class="line">확률 가중합 밀도로 <strong>쇠·유리 3.14배</strong> 음색 분리. 로그·Z-Score로 분포 안정화.</p>
+        <div class="kw">키워드: 3.14배 · log(1+m) · FiLM/AdaLN</div>
+      </div>
+      <div class="card highlight">
+        <div class="card-top"><span class="num">10 정량 결과</span><span class="time">0:40</span></div>
+        <p class="line">유사도 <strong>스펙트럼 30.4→36.2 · 에너지 52.6→57.4</strong>. 질량 오차 <strong>68.4% → 8.7%</strong>.</p>
+        <div class="kw">핵심: 87.3% 개선 · 8.7% 강조</div>
+      </div>
+      <div class="card highlight">
+        <div class="card-top"><span class="num">11 시연 검증</span><span class="time">0:40</span></div>
+        <p class="line"><strong>Space로 재생!</strong> 골프(+2.80/+4.01/+0.46), 스케이트(+5.8/+4.9) 각각 15~20초 시연.</p>
+        <div class="kw">주의: CLAP -0.6 질문 대비 (타격 에너지 집중)</div>
+      </div>
+      <div class="card highlight">
+        <div class="card-top"><span class="num">12 GPU vs CPU · 결론</span><span class="time">0:40</span></div>
+        <p class="line"><strong>장점:</strong> 물리 보정 <strong>0.036초</strong>, <strong>CPU 단독 끝까지 구동</strong>! <em>(단점: 8.57배 비실시간)</em></p>
+        <div class="kw">마무리: 경량화 성공 선언 + 감사합니다</div>
+      </div>
+    </div>
+
+    <div class="qa-box">
+      <h2>Q&amp;A 빠른 점프 (M 키)</h2>
+      <ul>
+        <li><strong>은닉 0.5 고정 / 왜 VLM 안 쓰나?</strong> → <code>M → 13 (Q1)</code> : 환각 회귀 차단 · Minimax 오차 상한 최소화</li>
+        <li><strong>10% 데이터 / 단일 96GB 서버 타당성?</strong> → <code>M → 13 (Q2·Q3)</code> : 백본 동결 + 12,601개 실학습 · 7.06초 근실시간</li>
+        <li><strong>애매한 재질 / QN 차이 / 모바일 확장?</strong> → <code>M → 14 (Q4~Q6)</code> : 확률 가중합 완충 · 양자화 후 모바일 확장</li>
+        <li><strong>스케이트보드 CLAP -0.6 이유?</strong> → <code>M → 11</code> : CLAP은 배경 질감 영향, 물리 타격 스펙트럼(+5.8)·에너지(+4.9) 대폭 향상</li>
+        <li><strong>현재 한계 &amp; 후속 캡스톤 로드맵?</strong> → <code>M → 15</code> : 반발계수 e 역산 · 비충돌 역학 · 3D Spatial Audio</li>
+        <li><strong>수식 7종 학술 근거 총괄 확인?</strong> → <code>M → 16</code> : 수식·음향 역할·개선·논문 근거 1표 정리</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

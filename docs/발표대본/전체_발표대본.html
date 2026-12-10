@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision-UP 전체 발표 대본 (슬라이드별 가이드)</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --card: #171d24;
+      --card-sub: #12171d;
+      --border: #2e3846;
+      --ink: #f4f7fb;
+      --ink-2: #dce4ef;
+      --muted: #9fb0c4;
+      --accent: #4ade80;
+      --accent-bg: rgba(74, 222, 128, 0.1);
+      --cue: #fbbf24;
+      --cue-bg: rgba(251, 191, 36, 0.1);
+      --font-size: 17px;
+    }
+    body.light {
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --border: #cbd5e1;
+      --ink: #0c121a;
+      --ink-2: #1e293b;
+      --muted: #475569;
+      --accent: #047857;
+      --accent-bg: #ecfdf5;
+      --cue: #b45309;
+      --cue-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--card);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    .title-wrap p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn, a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      color: #0b1116;
+      border-color: var(--accent);
+    }
+    body.light .btn.primary { color: #ffffff; }
+    .jump-strip {
+      max-width: 920px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .container {
+      max-width: 920px;
+      margin: 14px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .slide-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      scroll-margin-top: 74px;
+    }
+    .slide-card.highlight { border-color: var(--accent); }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+    .time-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+    .cue {
+      background: var(--cue-bg);
+      border-left: 3px solid var(--cue);
+      padding: 7px 11px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+    }
+    .cue strong { color: var(--cue); }
+    .script {
+      font-size: var(--font-size);
+      color: var(--ink);
+    }
+    .script p { margin: 0 0 10px; }
+    .script p:last-child { margin-bottom: 0; }
+    .num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .qa-section-title {
+      margin: 12px 0 2px;
+      font-size: 1.12rem;
+      color: var(--accent);
+    }
+    .qa-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .qa-item:last-child { margin-bottom: 0; }
+    .qa-q {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+    .qa-a {
+      font-size: 0.92rem;
+      color: var(--ink-2);
+    }
+    @media print {
+      .topbar, .jump-strip { display: none !important; }
+      body { background: #fff; color: #111; }
+      .slide-card { break-inside: avoid; border-color: #999; background: #fff; }
+      .num, .card-head h2, .qa-q { color: #047857; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-wrap">
+        <h1>Vision-UP 전체 발표 대본 (총 7분 30초)</h1>
+        <p>단축키: F 전체화면 · L 라이트/다크 · M 목차/부록 점프 · Space(11장 영상)</p>
+      </div>
+      <div class="controls">
+        <a class="btn primary" href="./큐카드.html">1장 요약 큐카드</a>
+        <button type="button" class="btn" id="font-down">글자 -</button>
+        <button type="button" class="btn" id="font-up">글자 +</button>
+        <button type="button" class="btn" id="toggle-theme">라이트</button>
+        <button type="button" class="btn" onclick="window.print()">인쇄/PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="jump-strip" aria-label="슬라이드 대본 바로가기">
+    <a class="chip" href="#s1">01 표지</a>
+    <a class="chip" href="#s2">02 문제정의</a>
+    <a class="chip" href="#s3">03 비교표</a>
+    <a class="chip" href="#s4">04 환경</a>
+    <a class="chip" href="#s5">05 파이프라인</a>
+    <a class="chip" href="#s6">06 성과①</a>
+    <a class="chip" href="#s7">07 성과②</a>
+    <a class="chip" href="#s8">08 기법①</a>
+    <a class="chip" href="#s9">09 기법②</a>
+    <a class="chip" href="#s10">10 정량결과</a>
+    <a class="chip" href="#s11">11 시연</a>
+    <a class="chip" href="#s12">12 결론·CPU</a>
+    <a class="chip" href="#qa">Q&amp;A 방어</a>
+  </nav>
+
+  <main class="container">
+    <section class="slide-card" id="s1">
+      <div class="card-head">
+        <h2>Slide 01 · 표지</h2>
+        <span class="time-badge">0:00 ~ 0:25 (25초)</span>
+      </div>
+      <div class="script">
+        <p>안녕하세요, 컴퓨터공학과 AIONE+ 팀장 오창현입니다.</p>
+        <p>저희 팀은 오늘 <strong>“물리 수식과 다변수 텐서 기반 PAVAS 오디오 생성 고도화”</strong>를 주제로, 영상만 보고 소리를 생성하는 AI가 겉모습을 착각해 엉뚱한 소리를 내는 한계를 <strong>근거 기반 물리 계산과 초경량 어댑터</strong>로 해결한 결과를 발표하겠습니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card" id="s2">
+      <div class="card-head">
+        <h2>Slide 02 · 연구 배경 및 문제 정의</h2>
+        <span class="time-badge">0:25 ~ 1:10 (45초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 좌측 2D 픽셀 모션 → 우측 1. VLM 추측(3.14배) → 2. QN·2스칼라 → 3. 3D 점군 폐기</div>
+      <div class="script">
+        <p>기존 MMAudio 같은 모델은 화면 픽셀의 움직임만 보고 소리를 만들기 때문에 무거운 물체와 가벼운 물체의 충돌 차이를 구분하지 못합니다.</p>
+        <p>이를 보완한 선행 연구 PAVAS 역시 세 가지 뚜렷한 한계가 있습니다. 첫째, Qwen2.5-VL에게 텍스트 상식으로 질량을 추측하게 해서 쇠구슬과 유리구슬처럼 크기는 같지만 밀도가 <span class="num">3.14배</span> 차이 나는 물체나 속이 빈 캔을 오판합니다.</p>
+        <p>둘째, 불투명한 QN 모듈과 질량·속도 단 <span class="num">2개의 스칼라</span>만 넣어 물리 맥락이 손실됩니다. 셋째, 속도를 구하려고 3D 점군을 복원해 놓고도 정작 입체 부피는 계산하지 않고 버렸습니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card" id="s3">
+      <div class="card-head">
+        <h2>Slide 03 · 기존 PAVAS vs 제안 시스템 패러다임 비교</h2>
+        <span class="time-badge">1:10 ~ 1:50 (40초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 표 오른쪽 강조 열 각 행을 위에서 아래로 짚으며 설명</div>
+      <div class="script">
+        <p>저희는 이 구조를 <strong>감각적 추측에서 근거 기반 정량 산출로</strong> 바꿨습니다.</p>
+        <p>VLM 추측 대신 관측과 수식으로 질량과 운동에너지를 직접 계산하고, 기존 QN은 걷어낸 자리에 직접 설계한 <strong>질량 물리 엔진 어댑터</strong>를 넣었습니다.</p>
+        <p>입력도 2개 스칼라에서 6개 물리량을 담은 다변수 텐서로 확장했고, 내부를 볼 수 없는 객체는 <span class="num">0.5</span>로 고정해 오차 폭주를 막았습니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card" id="s4">
+      <div class="card-head">
+        <h2>Slide 04 · 전체 연구 추진 로드맵 및 실험·학습 환경 비교</h2>
+        <span class="time-badge">1:50 ~ 2:35 (45초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 좌측 PAVAS(H100 2~8장) → 우측 우리 연구 환경(RTX PRO 6000 96GB) → 하단 배율</div>
+      <div class="script">
+        <p>중요한 점은 이 연구를 <strong>대형 GPU 클러스터 없이 단일 워크스테이션에서 구현</strong>했다는 것입니다.</p>
+        <p>원논문 PAVAS는 Linux 환경에서 H100을 2장에서 8장, 최대 <span class="num">640GB VRAM</span>까지 사용했지만, 저희는 Windows Server, Intel Xeon w5-3433, 64GB RAM, 단일 <span class="num">RTX PRO 6000 Blackwell 96GB</span> 환경에서 GPU 대수 기준 <span class="num">1/2에서 1/8 수준</span>의 자원으로 <strong>데이터 축소 10% 학습 모델</strong>까지 완수했습니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card" id="s5">
+      <div class="card-head">
+        <h2>Slide 05 · 전처리 파이프라인 및 어댑터 아키텍처</h2>
+        <span class="time-badge">2:35 ~ 3:20 (45초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 상단 붉은 박스(제거) → 하단 1. 입력 → 2-A/B/C → 3. 수식 → 4. 어댑터 → 5. DiT</div>
+      <div class="script">
+        <p>전체 파이프라인 구조입니다. 위쪽의 기존 VLM 추측과 QN 모듈은 완전히 제거했습니다.</p>
+        <p>대신 영상이 들어오면 세 갈래로 관측합니다. SAM 2와 CUT3R로 3D 체적과 속도를 구하고, MINC/ViT로 재질 유효 밀도를 뽑고, 구조 충실도를 적용해 6차원 물리 텐서를 만듭니다.</p>
+        <p>이 값을 로그 압축과 Z-Score로 정규화한 뒤, 동결된 MMAudio DiT 블록에 FiLM/AdaLN 어댑터로 직접 주입해 저음역과 잔향을 정밀하게 조율합니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card" id="s6">
+      <div class="card-head">
+        <h2>Slide 06 · 연구 성과 ①: PAVAS 재구현 · QN 제거 · 경량화 활용성</h2>
+        <span class="time-badge">3:20 ~ 3:50 (30초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 3개 카드 왼쪽 → 가운데 → 오른쪽 순서로 빠르게 짚기</div>
+      <div class="script">
+        <p>아키텍처 측면의 핵심 성과 세 가지입니다. 비공개 코드였던 PAVAS 구조를 자체 역분석해 <strong>데이터 축소 <span class="num">10%</span> 학습 모델</strong>을 성공적으로 구현했고, QN을 제거한 어댑터 구조를 도입했으며, 거대한 생성 백본은 동결(Freeze)한 채 가벼운 전처리와 어댑터만 학습·추론하기 때문에 저사양 환경에서도 뛰어난 경량화 실용성을 갖췄습니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card" id="s7">
+      <div class="card-head">
+        <h2>Slide 07 · 연구 성과 ②: 질량·운동에너지 수식의 음향 역할 및 근거</h2>
+        <span class="time-badge">3:50 ~ 4:25 (35초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 상단 두 수식 → 좌측 음향 역할 → 우측 음향 역할</div>
+      <div class="script">
+        <p>이제 수식이 실제 소리에 어떤 역할을 하는지 한 문장씩만 짚고 넘어가겠습니다.</p>
+        <p>왼쪽 <strong>질량 수식 m = α · ρ_eff · V</strong>는 충돌 시 초기 진폭과 <span class="num">20~250Hz</span>의 <strong>묵직한 저음역 타격감</strong>을 결정합니다.</p>
+        <p>오른쪽 <strong>운동에너지 E_k = ½mv²</strong>는 소리가 울리고 줄어드는 <strong>잔향 감쇠(Decay) 길이</strong>와 단일 바운스·파편음을 갈라주며, 두 수식 모두 고전 역학과 CoRL, IJCAI, CVPR 선행연구에 근거합니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card" id="s8">
+      <div class="card-head">
+        <h2>Slide 08 · 세부 기법 ①: 3D 체적(V) 적분 및 충실도(α) · 은닉 0.5 설계</h2>
+        <span class="time-badge">4:25 ~ 5:00 (35초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 좌측 CUT3R 재활용 → 우측 배지(은닉 충실도 = 0.5 고정) → 음향 역할</div>
+      <div class="script">
+        <p>세부 기법 첫 번째입니다. 왼쪽에서는 속도 계산 후 버려지던 CUT3R 3D 점군을 재활용해 입체 부피를 적분함으로써 원근 착시를 없앴고, 이것이 공명 진동수를 잡습니다.</p>
+        <p>오른쪽에서는 겉만 보고 속이 꽉 찼는지 비었는지 알 수 없을 때 VLM에게 추측시키지 않고 <strong>은닉 충실도를 <span class="num">0.5</span>로 고정</strong>했습니다. 극단(0 또는 1) 가정에 따른 오차 폭증을 막아 <strong>빈 캔의 과장된 헛소리를 억제</strong>합니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card" id="s9">
+      <div class="card-head">
+        <h2>Slide 09 · 세부 기법 ②: 광학 유효 밀도·다변수 텐서 정규화·어댑터 변조</h2>
+        <span class="time-badge">5:00 ~ 5:30 (30초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 좌측 3.14배 → 우측 2스칼라→6차원 → 하단 4단계</div>
+      <div class="script">
+        <p>두 번째 세부 기법입니다. 재질 분류 확률 가중합으로 유효 밀도를 구해 <strong>쇠와 유리의 <span class="num">3.14배</span> 밀도차</strong>가 음색과 포먼트 피치 차이로 정확히 드러나게 했습니다.</p>
+        <p>또한 질량은 작은 나사부터 큰 물체까지 스케일 차이가 크기 때문에, 로그 압축과 Z-Score로 분포를 안정화한 뒤 어댑터에 주입했습니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card highlight" id="s10">
+      <div class="card-head">
+        <h2>Slide 10 · 검증 체계 및 정량 실험 결과</h2>
+        <span class="time-badge">5:30 ~ 6:10 (40초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 좌측 차트 30.4→36.2 / 52.6→57.4 → 우측 MAPE 8.7% → 하단 3단 배지</div>
+      <div class="script">
+        <p>정량 검증 결과입니다. 왼쪽 그래프처럼 Stage 3 물리 어댑터를 추가했을 때, 재구현 모델 대비 원본 오디오와의 유사도가 <strong>스펙트럼 패턴은 <span class="num">30.4에서 36.2(+5.8%p)</span></strong>, <strong>시간별 소리 크기 패턴은 <span class="num">52.6에서 57.4(+4.8%p)</span></strong>로 모두 상승했습니다.</p>
+        <p>아래쪽 질량 추정 오차(MAPE) 역시 VLM 추측 <span class="num">68.4%</span>, 단순 체적 <span class="num">31.2%</span>에서 저희 제안 모델 <span class="num">8.7%</span>로 <span class="num">87.3%</span> 개선되었습니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card highlight" id="s11">
+      <div class="card-head">
+        <h2>Slide 11 · 실제 시연 검증: 고중량 및 대조군 충돌 사운드 비교</h2>
+        <span class="time-badge">6:10 ~ 6:50 (40초)</span>
+      </div>
+      <div class="cue"><strong>조작 주의:</strong> 영상 재생/정지는 <strong>Space 키</strong> 또는 마우스 클릭! 다음 장(12장) 이동 시 자동 정지됩니다.</div>
+      <div class="script">
+        <p>실제 영상과 소리로 비교해 보겠습니다. <em>(골프 docs/golf.mp4 Space로 핵심 타격·결과 구간 약 15초 재생)</em></p>
+        <p>보시는 골프 퍼팅 영상에서 물리 어댑터를 적용한 결과 원본 대비 코사인 유사도 점수가 <strong>스펙트럼 <span class="num">+2.80</span>, 시간별 에너지 <span class="num">+4.01</span>, CLAP 특징 <span class="num">+0.46</span></strong> 모두 개선되었습니다.</p>
+        <p><em>(상단 02 · 스케이트보드 클릭 후 핵심 주행·비교 구간 약 15초 재생)</em> 스케이트보드 영상에서도 물리적 타격과 직결되는 <strong>스펙트럼 <span class="num">+5.8점</span>, 시간별 에너지 <span class="num">+4.9점</span></strong>의 뚜렷한 향상을 확인했습니다.</p>
+      </div>
+    </section>
+
+    <section class="slide-card highlight" id="s12">
+      <div class="card-head">
+        <h2>Slide 12 · 추론 소요시간 비교(GPU vs CPU) · 경량화 결론</h2>
+        <span class="time-badge">6:50 ~ 7:30 (40초)</span>
+      </div>
+      <div class="cue"><strong>호버 포인트:</strong> 표 Stage 3(0.036초) &amp; 전체 실행(176.15초) → 하단 1번 카드 장점(CPU 구동성) → 2번 단점 → 3번 결론</div>
+      <div class="script">
+        <p>마지막으로 실제 실행 환경별 추론 소요시간 비교입니다. 동일한 Windows Server 워크스테이션에서 5.53초 영상을 기준으로 측정했습니다.</p>
+        <p>가장 큰 <strong>장점</strong>은 저희가 설계한 <strong>Stage 3 물리 보정 자체가 <span class="num">0.036초</span></strong>로 초경량이며, 고가의 GPU 없이도 <strong>일반 CPU(Intel Xeon w5-3433 · 16스레드) 환경만으로 특징 추출부터 물리 보정, 음성 생성까지 끝까지 돌아간다</strong>는 점입니다.</p>
+        <p>물론 <strong>단점</strong>으로는 CPU 기준 음성 생성 <span class="num">47.37초</span>, 전체 <span class="num">176.15초</span>로 영상 길이 대비 약 8.57배가 걸려 실시간 처리는 어렵지만, 이는 향후 양자화와 특징 추출 최적화를 통해 충분히 줄여나갈 수 있습니다.</p>
+        <p>결론적으로 저희는 <strong>거대 백본을 재학습하지 않고도 초경량 물리 보정(<span class="num">0.036초</span>)만으로 정확도와 CPU 단독 구동 가능성을 모두 입증한 경량 물리 오디오 생성 파이프라인</strong>을 구현했습니다. 이상으로 발표를 마치겠습니다. 감사합니다.</p>
+      </div>
+    </section>
+
+    <h2 class="qa-section-title" id="qa">질의응답(Q&amp;A) 부록 대응 가이드 (발표 중 M 키로 바로 이동)</h2>
+    <section class="slide-card">
+      <div class="qa-item">
+        <div class="qa-q">Q1. 은닉 충실도 0.5 고정 근거 / VLM으로 추측하면 안 되나? → [M → 13번]</div>
+        <div class="qa-a">겉면만 보고 내부를 추측하면 기존 PAVAS의 환각 한계로 되돌아갑니다. 미관측 상태에서는 극단값(0/1) 대비 기대 오차 상한을 최소화하는 Minimax 중간값 0.5 고정이 가장 안전하며, 동역학 궤적 역산은 후속 캡스톤으로 분리했습니다.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Q2. 10% 축소 데이터 학습만으로 타당한가? → [M → 13번]</div>
+        <div class="qa-a">거대 DiT 백본을 동결한 채 소규모 경량 어댑터만 학습하므로 12,601개 실학습만으로도 물리 제어 방향성과 수렴이 충분히 검증되었고, 전체 데이터 확장도 구조 변경 없이 바로 가능합니다.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Q3. 단일 RTX PRO 6000 96GB 서버로 충분한가? → [M → 13번]</div>
+        <div class="qa-a">백본 파인튜닝을 하지 않기 때문에 96GB 단일 워크스테이션에서도 안정적인 배치 학습과 7.06초 수준의 근실시간·고품질 인퍼런스가 가능하며, CPU 단독 실행까지 검증했습니다.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Q4~Q6. 재질 경계 오차 / QN 제거 차이 / 모바일 확장성? → [M → 14번]</div>
+        <div class="qa-a">단일 재질(Argmax) 대신 확률 가중합(ρ_eff)으로 오차 급증을 완충했고, QN 제거·연속 물리량 주입으로 쇠구슬·유리구슬·빈 캔 음색을 분리했으며, 양자화·특징 추출 경량화 시 모바일·엣지로 확장 가능합니다.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Q. 스케이트보드 CLAP 특징이 -0.6인 이유는? → [M → 11번]</div>
+        <div class="qa-a">CLAP은 전반적 오디오-텍스트 의미 유사도라 주행 배경음 분위기에 영향을 받는 반면, 물리 충돌의 핵심인 스펙트럼(+5.8)과 시간별 타격 에너지(+4.9)는 크게 개선되었습니다.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Q. 현재 한계점 &amp; 후속 계획 / 수식 전체 논문 근거는? → [M → 15번 / 16번]</div>
+        <div class="qa-a">Slide 15에서 3대 한계(단안 미관측·강체 한정·전처리 중심)와 후속 캡스톤 로드맵(반발계수 e 역산·비충돌 역학·3D Spatial Audio)을, Slide 16에서 핵심 수식 7종 총괄 레퍼런스 표를 즉시 제시할 수 있습니다.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let size = 17;
+      document.getElementById('font-up').addEventListener('click', function () {
+        size = Math.min(24, size + 1);
+        document.documentElement.style.setProperty('--font-size', size + 'px');
+      });
+      document.getElementById('font-down').addEventListener('click', function () {
+        size = Math.max(13, size - 1);
+        document.documentElement.style.setProperty('--font-size', size + 'px');
+      });
+      const themeBtn = document.getElementById('toggle-theme');
+      themeBtn.addEventListener('click', function () {
+        const isLight = document.body.classList.toggle('light');
+        themeBtn.textContent = isLight ? '다크' : '라이트';
+      });
+    })();
+  </script>
+</body>
+</html>
