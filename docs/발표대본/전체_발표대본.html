@@ -295,8 +295,8 @@
       <div class="cue"><strong>호버 포인트:</strong> 상단 붉은 박스(제거) → 하단 1. 입력 → 2-A/B/C → 3. 수식 → 4. 어댑터 → 5. DiT</div>
       <div class="script">
         <p>전체 파이프라인 구조입니다. 위쪽의 기존 VLM 추측과 QN 모듈은 완전히 제거했습니다.</p>
-        <p>대신 영상이 들어오면 세 갈래로 관측합니다. SAM 2와 CUT3R로 3D 체적과 속도를 구하고, MINC/ViT로 재질 유효 밀도를 뽑고, 구조 충실도를 적용해 6차원 물리 텐서를 만듭니다.</p>
-        <p>이 값을 로그 압축과 Z-Score로 정규화한 뒤, 동결된 MMAudio DiT 블록에 FiLM/AdaLN 어댑터로 직접 주입해 저음역과 잔향을 정밀하게 조율합니다.</p>
+        <p>먼저 <strong>3D 기하 모듈</strong>(SAM 2·CUT3R)로 체적과 속도를 구하고, <strong>재질 분류 모델</strong>(MINC/ViT)로 유효 밀도를 뽑은 뒤, 구조 충실도를 결합해 6차원 물리 텐서를 만듭니다.</p>
+        <p>다음으로 로그 압축과 Z-Score 정규화로 수치 편차를 잡은 뒤, 동결된 생성 백본(MMAudio DiT)에 <strong>질량 물리 엔진 어댑터</strong>(FiLM/AdaLN)로 직접 주입해 저음역과 잔향을 정밀하게 조율합니다.</p>
       </div>
     </section>
 
@@ -307,7 +307,10 @@
       </div>
       <div class="cue"><strong>호버 포인트:</strong> 3개 카드 왼쪽 → 가운데 → 오른쪽 순서로 빠르게 짚기</div>
       <div class="script">
-        <p>아키텍처 측면의 핵심 성과 세 가지입니다. 비공개 코드였던 PAVAS 구조를 자체 역분석해 <strong>데이터 축소 <span class="num">10%</span> 학습 모델</strong>을 성공적으로 구현했고, QN을 제거한 어댑터 구조를 도입했으며, 거대한 생성 백본은 동결(Freeze)한 채 가벼운 전처리와 어댑터만 학습·추론하기 때문에 저사양 환경에서도 뛰어난 경량화 실용성을 갖췄습니다.</p>
+        <p>아키텍처 측면의 핵심 성과 세 가지입니다.</p>
+        <p><strong>첫째</strong>, 비공개 코드였던 PAVAS 구조를 역분석해 <strong>데이터 축소 <span class="num">10%</span> 학습 모델</strong>을 완수했습니다.</p>
+        <p><strong>둘째</strong>, 기존 QN 모듈을 걷어내고 직접 설계한 <strong>질량 물리 엔진 어댑터</strong>를 결합했습니다.</p>
+        <p><strong>셋째</strong>, 거대한 생성 백본은 동결(Freeze)한 채 가벼운 전처리와 어댑터만 학습하므로, 저사양 환경에서도 높은 경량화 실용성을 갖췄습니다.</p>
       </div>
     </section>
 
@@ -355,7 +358,7 @@
       </div>
       <div class="cue"><strong>호버 포인트:</strong> 좌측 차트 30.4→36.2 / 52.6→57.4 → 우측 MAPE 8.7% → 하단 3단 배지</div>
       <div class="script">
-        <p>정량 검증 결과입니다. 왼쪽 그래프처럼 Stage 3 물리 어댑터를 추가했을 때, 재구현 모델 대비 원본 오디오와의 유사도가 <strong>스펙트럼 패턴은 <span class="num">30.4에서 36.2(+5.8%p)</span></strong>, <strong>시간별 소리 크기 패턴은 <span class="num">52.6에서 57.4(+4.8%p)</span></strong>로 모두 상승했습니다.</p>
+        <p>정량 검증 결과입니다. 왼쪽 그래프처럼 Stage 3 물리 어댑터를 추가했을 때, 재구현 모델 대비 원본 오디오와의 유사도가 <strong>스펙트럼 패턴은 <span class="num">30.4에서 36.2로 5.8퍼센트 포인트</span></strong>, <strong>시간별 소리 크기 패턴은 <span class="num">52.6에서 57.4로 4.8퍼센트 포인트</span></strong> 모두 상승했습니다.</p>
         <p>아래쪽 질량 추정 오차(MAPE) 역시 VLM 추측 <span class="num">68.4%</span>, 단순 체적 <span class="num">31.2%</span>에서 저희 제안 모델 <span class="num">8.7%</span>로 <span class="num">87.3%</span> 개선되었습니다.</p>
       </div>
     </section>
