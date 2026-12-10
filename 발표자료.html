@@ -1438,6 +1438,28 @@
         }
       }, { passive: true });
 
+      // Mouse wheel & trackpad slide navigation (desktop fixed viewport)
+      let wheelLockUntil = 0;
+      document.addEventListener('wheel', function (e) {
+        if (window.innerWidth <= 960) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+
+        const useHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+        const delta = useHorizontal ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) < 10) return;
+
+        e.preventDefault();
+        const now = Date.now();
+        if (now < wheelLockUntil) return;
+        wheelLockUntil = now + 320;
+
+        if (blankScreen && blankScreen.classList.contains('active')) {
+          blankScreen.classList.remove('active');
+        }
+        updateSlide(delta > 0 ? currentIndex + 1 : currentIndex - 1);
+      }, { passive: false });
+
       // Video Demo Hardening: Built-in docs/ Demos + File Picker + Drag & Drop
       const videoContainer = document.getElementById('video-placeholder');
       const videoInput = document.getElementById('video-file-input');
