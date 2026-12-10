@@ -944,7 +944,7 @@
       <section class="slide ticks" id="slide-12" role="region" aria-roledescription="slide" aria-label="실행 환경별 추론 소요시간 비교 및 경량화 결론" aria-hidden="true">
         <div class="slide-header" style="margin-bottom: var(--space-sm); padding-bottom: var(--space-sm);">
           <h2 class="slide-title">추론 소요시간 비교 (GPU vs CPU) · 경량화 결론 및 향후 계획</h2>
-          <p class="slide-subtitle">재구현 모델(GPU · RTX A4000)과 개선 모델(CPU · FP32 16스레드) 실측 비교 — 지연은 증가하나 CPU 단독 구동 가능 입증</p>
+          <p class="slide-subtitle">재구현 모델(GPU · RTX PRO 6000 Blackwell 96GB)과 개선 모델(CPU · Intel Xeon w5-3433, FP32 16스레드) 실측 비교 — 지연은 증가하나 CPU 단독 구동 가능 입증</p>
         </div>
         <div class="slide-body" style="justify-content: space-between; gap: var(--space-sm);">
           <div>
@@ -952,8 +952,8 @@
               <thead>
                 <tr>
                   <th style="padding: 8px 14px; width: 24%;">측정 항목 (5.53초 영상)</th>
-                  <th style="padding: 8px 14px; width: 25%;">재구현 모델 (GPU)<br><span style="font-weight: 400; color: var(--color-muted); font-size: 0.72rem;">RTX A4000 · FP32 · 25단계</span></th>
-                  <th class="highlight-head" style="padding: 8px 14px; width: 26%;">개선 모델 (CPU · Stage 3 포함)<br><span style="font-weight: 400; color: var(--color-ink-2); font-size: 0.72rem;">CPU FP32 · 16스레드</span></th>
+                  <th style="padding: 8px 14px; width: 25%;">재구현 모델 (GPU)<br><span style="font-weight: 400; color: var(--color-muted); font-size: 0.72rem;">RTX PRO 6000 Blackwell 96GB · FP32 · 25단계</span></th>
+                  <th class="highlight-head" style="padding: 8px 14px; width: 26%;">개선 모델 (CPU · Stage 3 포함)<br><span style="font-weight: 400; color: var(--color-ink-2); font-size: 0.72rem;">Intel Xeon w5-3433 · FP32 · 16스레드</span></th>
                   <th style="padding: 8px 14px; width: 25%;">비교 및 해석</th>
                 </tr>
               </thead>
@@ -991,7 +991,7 @@
               </tbody>
             </table>
             <p style="margin-top: 6px; font-size: 0.72rem; color: var(--color-muted); max-width: none;">
-              ※ CPU 측정 조건: 기존 마스크·질량·속도·3D 물리 입력은 재사용해 해당 전처리 시간은 제외하고, 특징 추출·Stage 3 물리 보정(0.036초)·음성 생성·영상 제작을 CPU(FP32·16스레드)에서 실행
+              ※ 동일 Windows Server 워크스테이션(RTX PRO 6000 96GB / Intel Xeon w5-3433 · 64GB RAM) 기준 · CPU 측정 시 기존 마스크·질량·속도·3D 물리 입력은 재사용해 해당 전처리 시간은 제외하고 특징 추출·Stage 3 보정(0.036초)·음성 생성·영상 제작을 실행
             </p>
           </div>
 
