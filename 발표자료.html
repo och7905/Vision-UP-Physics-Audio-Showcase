@@ -134,12 +134,37 @@
     </div>
     <div class="deck-controls">
       <button type="button" class="btn-ctrl" id="btn-prev" aria-label="이전 슬라이드">이전</button>
-      <span class="deck-counter" id="deck-counter" aria-live="polite">01 / 12</span>
+      <button type="button" class="btn-ctrl deck-counter-btn" id="deck-counter" aria-live="polite" aria-expanded="false" aria-controls="slide-jump-menu" title="슬라이드 목차 · 부록 바로 이동 (단축키: M)">01 / 12</button>
       <button type="button" class="btn-ctrl" id="btn-next" aria-label="다음 슬라이드">다음</button>
       <button type="button" class="btn-ctrl" id="btn-theme" aria-pressed="false" title="라이트/다크 테마 전환 (단축키: L)">라이트 모드</button>
       <button type="button" class="btn-ctrl-primary" id="btn-fullscreen" aria-label="전체화면 전환">전체화면</button>
     </div>
   </header>
+
+  <nav class="slide-jump-menu" id="slide-jump-menu" aria-label="슬라이드 빠른 이동" hidden>
+    <div class="jump-section-title">본편 발표 (Slide 01 ~ 12)</div>
+    <div class="jump-grid" style="margin-bottom: 12px;">
+      <button type="button" class="jump-item" data-jump="0"><span class="jump-num">01</span><span>표지 · Vision-Up 개요</span></button>
+      <button type="button" class="jump-item" data-jump="1"><span class="jump-num">02</span><span>연구 배경 및 문제 정의</span></button>
+      <button type="button" class="jump-item" data-jump="2"><span class="jump-num">03</span><span>기존 PAVAS vs 제안 비교</span></button>
+      <button type="button" class="jump-item" data-jump="3"><span class="jump-num">04</span><span>로드맵 및 서버 환경 비교</span></button>
+      <button type="button" class="jump-item" data-jump="4"><span class="jump-num">05</span><span>전처리 파이프라인 아키텍처</span></button>
+      <button type="button" class="jump-item" data-jump="5"><span class="jump-num">06</span><span>성과① 재구현·QN제거·경량화</span></button>
+      <button type="button" class="jump-item" data-jump="6"><span class="jump-num">07</span><span>성과② 질량·운동에너지 수식</span></button>
+      <button type="button" class="jump-item" data-jump="7"><span class="jump-num">08</span><span>기법① 3D 체적·은닉 충실도 0.5</span></button>
+      <button type="button" class="jump-item" data-jump="8"><span class="jump-num">09</span><span>기법② 유효 밀도·텐서·어댑터</span></button>
+      <button type="button" class="jump-item" data-jump="9"><span class="jump-num">10</span><span>검증 체계 및 정량 실험 결과</span></button>
+      <button type="button" class="jump-item" data-jump="10"><span class="jump-num">11</span><span>실제 시연 검증 (골프·스케이트)</span></button>
+      <button type="button" class="jump-item" data-jump="11"><span class="jump-num">12</span><span>GPU vs CPU 소요시간·결론</span></button>
+    </div>
+    <div class="jump-section-title">부록 Q&amp;A 참고 자료 (Slide 13 ~ 16 · 단축키 M)</div>
+    <div class="jump-grid">
+      <button type="button" class="jump-item" data-jump="12"><span class="jump-num">13</span><span>Q&amp;A① 0.5 고정·10% 학습·서버</span></button>
+      <button type="button" class="jump-item" data-jump="13"><span class="jump-num">14</span><span>Q&amp;A② 가중합·어댑터·모바일</span></button>
+      <button type="button" class="jump-item" data-jump="14"><span class="jump-num">15</span><span>한계점 및 후속 캡스톤 로드맵</span></button>
+      <button type="button" class="jump-item" data-jump="15"><span class="jump-num">16</span><span>핵심 수식 7종 총괄 레퍼런스</span></button>
+    </div>
+  </nav>
 
   <main class="slide-stage">
     <div class="slide-deck">
@@ -825,7 +850,7 @@
               <div>
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">1. VLM 텍스트 추측</strong>
-                  <span class="badge-warn" style="font-size: 0.78rem; padding: 2px 7px;">오차율 가장 높음</span>
+                  <span class="badge-warn" style="font-size: 0.78rem; padding: 2px 7px;">MAPE 68.4% · 오차 가장 높음</span>
                 </div>
                 <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">외형·상식 기반 텍스트 추론으로 시각 착시 및 추정 편차가 가장 큼</p>
               </div>
@@ -836,7 +861,7 @@
               <div>
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">2. 단순 체적 모델 (α=1.0 일괄 고정)</strong>
-                  <span class="badge-muted" style="font-size: 0.78rem; padding: 2px 7px;">오차 감소·편향 잔존</span>
+                  <span class="badge-muted" style="font-size: 0.78rem; padding: 2px 7px;">MAPE 31.2% · 편향 잔존</span>
                 </div>
                 <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">3D 기하·밀도 결합으로 VLM 추측 대비 오차가 감소하나, 속 빈 용기·은닉 구조를 고체로 간주해 과대평가 편향 잔존</p>
               </div>
@@ -847,7 +872,7 @@
               <div>
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px;">
                   <strong style="font-size: var(--text-sm); color: var(--color-ink);">3. 제안 모델 (m = α · ρ_eff · V)</strong>
-                  <span class="badge-pill" style="font-size: 0.78rem; padding: 2px 7px;">오차율 가장 낮음</span>
+                  <span class="badge-pill" style="font-size: 0.78rem; padding: 2px 7px;">MAPE 8.7% · 87.3% 개선</span>
                 </div>
                 <p class="panel-desc" style="font-size: var(--text-xs); line-height: 1.45;">체적(V)·유효 밀도(ρ_eff)·충실도(α, 은닉 0.5) 분리 산출로 구조적 과대평가 편향을 완화하여 오차율을 가장 낮춤</p>
               </div>
@@ -888,21 +913,21 @@
               <!-- 선택 시연 Stage 1+2+3 정량 개선 지표 바 -->
               <div class="panel panel-accent" style="padding: 8px 12px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; font-size: var(--text-xs);">
-                  <span style="color: var(--color-ink-2); font-weight: 600;">Stage 1+2+3 물리 어댑터 적용 개선 지표</span>
+                  <span style="color: var(--color-ink-2); font-weight: 600;">Stage 1+2 → Stage 1+2+3 코사인 유사도(×100) 변화</span>
                   <span class="math-term" id="demo-active-label" style="font-size: var(--text-xs);">골프 (docs/golf.mp4)</span>
                 </div>
                 <div class="grid-3col" style="gap: 8px;">
                   <div class="metric-item" style="border-bottom: 0; padding-bottom: 0; font-size: var(--text-xs);">
                     <span class="metric-name">스펙트럼</span>
-                    <span class="metric-num" id="demo-metric-spec" style="color: var(--color-accent);">+2.8%</span>
+                    <span class="metric-num" id="demo-metric-spec" style="color: var(--color-accent);">+2.80</span>
                   </div>
                   <div class="metric-item" style="border-bottom: 0; padding-bottom: 0; font-size: var(--text-xs);">
                     <span class="metric-name">시간별 에너지</span>
-                    <span class="metric-num" id="demo-metric-energy" style="color: var(--color-accent);">+4.01%</span>
+                    <span class="metric-num" id="demo-metric-energy" style="color: var(--color-accent);">+4.01</span>
                   </div>
                   <div class="metric-item" style="border-bottom: 0; padding-bottom: 0; font-size: var(--text-xs);">
                     <span class="metric-name">CLAP 특징</span>
-                    <span class="metric-num" id="demo-metric-clap" style="color: var(--color-accent);">+0.46%</span>
+                    <span class="metric-num" id="demo-metric-clap" style="color: var(--color-accent);">+0.46</span>
                   </div>
                 </div>
               </div>
@@ -926,7 +951,7 @@
 
                 <div class="triad-row accent-row" style="margin-top: 8px; grid-template-columns: 74px 1fr;">
                   <span class="triad-tag">시연 결과</span>
-                  <span id="demo-focus-note"><strong>골프(docs/golf.mp4)</strong> 타격 임팩트 구간에서 스펙트럼 <strong class="math-term">+2.8%</strong>·시간별 에너지 <strong class="math-term">+4.01%</strong>·CLAP 특징 <strong class="math-term">+0.46%</strong> 개선 (스케이트보드 <span class="math-term">docs/Skateboard.mp4</span> 동일 수치 개선)</span>
+                  <span id="demo-focus-note"><strong>골프(docs/golf.mp4)</strong> 원본 오디오 대비 유사도(×100): 스펙트럼 <strong class="math-term">37.5→40.3 (+2.80)</strong> · 시간별 에너지 <strong class="math-term">48.6→52.6 (+4.01)</strong> · CLAP <strong class="math-term">42.5→43.0 (+0.46)</strong></span>
                 </div>
               </div>
               <div class="ref-note" style="margin-top: 6px; padding-top: 6px;">
@@ -936,7 +961,7 @@
           </div>
         </div>
         <div class="slide-footer-meta">
-          <span>시연 검증: 골프(docs/golf.mp4)·스케이트보드(docs/Skateboard.mp4) — 스펙트럼 +2.8% · 에너지 +4.01% · CLAP +0.46%</span>
+          <span>시연 검증: 골프(+2.80 / +4.01 / +0.46) · 스케이트보드(+5.8 / +4.9 / -0.6) — 원본 오디오 대비 코사인 유사도×100 변화</span>
           <span>Slide 11 of 12</span>
         </div>
       </section>
@@ -1069,7 +1094,7 @@
                 <div class="badge-pill" style="margin-bottom: var(--space-xs);">Q3 · 단일 서버 효율성</div>
                 <h3 class="panel-title" style="font-size: var(--text-md); line-height: 1.4;">PAVAS는 H100 2~8장(Linux)인데, 단일 96GB 워크스테이션으로 충분한가?</h3>
                 <p class="panel-desc" style="margin-top: var(--space-xs); font-size: var(--text-xs); line-height: 1.55;">
-                  대규모 생성 백본을 재학습하지 않고 동결한 채 경량 질량 물리 엔진 어댑터만 학습·추론하므로, <strong>Windows Server · 단일 RTX PRO 6000 Blackwell 96GB</strong> 환경에서도 배치 학습과 실시간 인퍼런스가 충분히 가능하며 오히려 저비용·고효율 상용화 가능성을 입증했습니다.
+                  대규모 생성 백본을 재학습하지 않고 동결한 채 경량 질량 물리 엔진 어댑터만 학습·추론하므로, <strong>Windows Server · 단일 RTX PRO 6000 Blackwell 96GB</strong> 환경에서도 안정적인 배치 학습과 근실시간·고품질 인퍼런스(생성 7.06초)가 충분히 가능하며 오히려 저비용·고효율 상용화 가능성을 입증했습니다.
                 </p>
               </div>
               <div class="ref-note" style="margin-top: var(--space-sm);">핵심 키워드: 백본 비재학습 · 단일 96GB 고효율 상용화</div>
@@ -1269,9 +1294,13 @@
       const btnNext = document.getElementById('btn-next');
       const btnTheme = document.getElementById('btn-theme');
       const btnFullscreen = document.getElementById('btn-fullscreen');
+      const jumpMenu = document.getElementById('slide-jump-menu');
+      const jumpItems = document.querySelectorAll('.jump-item');
+      const videoPlayer = document.getElementById('demo-video-player');
       const blankScreen = document.getElementById('deck-blank-screen');
       let currentIndex = 0;
       const totalSlides = slides.length;
+      const mainSlideCount = 12;
 
       function fitSlideToViewport() {
         if (!stage || !deck) return;
@@ -1298,11 +1327,21 @@
         deck.style.transform = 'scale(' + scale.toFixed(4) + ')';
       }
 
+      function setJumpMenu(open) {
+        if (!jumpMenu || !counter) return;
+        jumpMenu.hidden = !open;
+        counter.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
       function updateSlide(index) {
         const target = Math.max(0, Math.min(index, totalSlides - 1));
         if (target === currentIndex && slides[currentIndex].classList.contains('active')) {
           fitSlideToViewport();
           return;
+        }
+
+        if (videoPlayer && !videoPlayer.paused) {
+          videoPlayer.pause();
         }
         
         slides.forEach(function (slide, idx) {
@@ -1315,9 +1354,15 @@
           }
         });
         currentIndex = target;
-        const currentPadded = String(currentIndex + 1).padStart(2, '0');
-        const totalPadded = String(totalSlides).padStart(2, '0');
-        counter.textContent = currentPadded + ' / ' + totalPadded;
+        if (currentIndex < mainSlideCount) {
+          counter.textContent = String(currentIndex + 1).padStart(2, '0') + ' / ' + String(mainSlideCount).padStart(2, '0');
+        } else {
+          counter.textContent = '부록 ' + String(currentIndex + 1) + ' / ' + String(totalSlides);
+        }
+        jumpItems.forEach(function (item, idx) {
+          item.classList.toggle('active', idx === currentIndex);
+        });
+        setJumpMenu(false);
         if (progressBar) {
           progressBar.style.transform = 'scaleX(' + ((currentIndex + 1) / totalSlides) + ')';
         }
@@ -1359,6 +1404,25 @@
       if (btnTheme) {
         btnTheme.addEventListener('click', toggleTheme);
       }
+      if (counter && jumpMenu) {
+        counter.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setJumpMenu(jumpMenu.hidden);
+        });
+        jumpItems.forEach(function (item) {
+          item.addEventListener('click', function () {
+            const targetIdx = parseInt(item.getAttribute('data-jump'), 10);
+            if (!isNaN(targetIdx)) {
+              updateSlide(targetIdx);
+            }
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!jumpMenu.hidden && !jumpMenu.contains(e.target) && e.target !== counter) {
+            setJumpMenu(false);
+          }
+        });
+      }
 
       window.addEventListener('resize', fitSlideToViewport);
       document.addEventListener('fullscreenchange', function () {
@@ -1387,10 +1451,28 @@
           return;
         }
 
-        // Dismiss blank screen on Escape or any navigation
+        // Dismiss jump menu or blank screen on Escape
+        if (e.key === 'Escape' && jumpMenu && !jumpMenu.hidden) {
+          e.preventDefault();
+          setJumpMenu(false);
+          return;
+        }
         if (blankScreen && blankScreen.classList.contains('active')) {
           blankScreen.classList.remove('active');
           if (e.key === 'Escape') return;
+        }
+
+        // On Slide 11, Spacebar controls video play/pause instead of advancing slide
+        if (e.key === ' ' && slides[currentIndex] && slides[currentIndex].id === 'slide-11') {
+          if (e.target !== videoPlayer && videoPlayer) {
+            e.preventDefault();
+            if (videoPlayer.paused) {
+              videoPlayer.play().catch(function () {});
+            } else {
+              videoPlayer.pause();
+            }
+          }
+          return;
         }
 
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
@@ -1411,6 +1493,9 @@
         } else if ((e.key === 'l' || e.key === 'L') && !e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
           toggleTheme();
+        } else if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          if (jumpMenu) setJumpMenu(jumpMenu.hidden);
         }
       });
 
@@ -1463,7 +1548,6 @@
       // Video Demo Hardening: Built-in docs/ Demos + File Picker + Drag & Drop
       const videoContainer = document.getElementById('video-placeholder');
       const videoInput = document.getElementById('video-file-input');
-      const videoPlayer = document.getElementById('demo-video-player');
       const btnDemoGolf = document.getElementById('btn-demo-golf');
       const btnDemoSkate = document.getElementById('btn-demo-skate');
       const btnDemoUpload = document.getElementById('btn-demo-upload');
@@ -1477,18 +1561,20 @@
         golf: {
           src: './docs/golf.mp4',
           label: '골프 (docs/golf.mp4)',
-          spec: '+2.8%',
-          energy: '+4.01%',
-          clap: '+0.46%',
-          note: '<strong>골프(docs/golf.mp4)</strong> 타격 임팩트 구간에서 스펙트럼 <strong class="math-term">+2.8%</strong>·시간별 에너지 <strong class="math-term">+4.01%</strong>·CLAP 특징 <strong class="math-term">+0.46%</strong> 개선 (스케이트보드 <span class="math-term">docs/Skateboard.mp4</span> 동일 수치 개선)'
+          spec: '+2.80',
+          energy: '+4.01',
+          clap: '+0.46',
+          clapColor: 'var(--color-accent)',
+          note: '<strong>골프(docs/golf.mp4)</strong> 원본 오디오 대비 유사도(×100): 스펙트럼 <strong class="math-term">37.5→40.3 (+2.80)</strong> · 시간별 에너지 <strong class="math-term">48.6→52.6 (+4.01)</strong> · CLAP <strong class="math-term">42.5→43.0 (+0.46)</strong>'
         },
         skate: {
           src: './docs/Skateboard.mp4',
           label: '스케이트보드 (docs/Skateboard.mp4)',
-          spec: '+2.8%',
-          energy: '+4.01%',
-          clap: '+0.46%',
-          note: '<strong>스케이트보드(docs/Skateboard.mp4)</strong> 착지·충돌 구간에서 스펙트럼 <strong class="math-term">+2.8%</strong>·시간별 에너지 <strong class="math-term">+4.01%</strong>·CLAP 특징 <strong class="math-term">+0.46%</strong> 개선 (골프 <span class="math-term">docs/golf.mp4</span> 동일 수치 개선)'
+          spec: '+5.8',
+          energy: '+4.9',
+          clap: '-0.6',
+          clapColor: 'var(--color-ink-2)',
+          note: '<strong>스케이트보드(docs/Skateboard.mp4)</strong> 원본 오디오 대비 유사도(×100): 스펙트럼 <strong class="math-term">30.4→36.2 (+5.8)</strong> · 시간별 에너지 <strong class="math-term">52.6→57.4 (+4.9)</strong> · CLAP <strong>59.4→58.8 (-0.6)</strong>'
         }
       };
 
@@ -1499,7 +1585,10 @@
         if (demoActiveLabel) demoActiveLabel.textContent = preset.label;
         if (demoMetricSpec) demoMetricSpec.textContent = preset.spec;
         if (demoMetricEnergy) demoMetricEnergy.textContent = preset.energy;
-        if (demoMetricClap) demoMetricClap.textContent = preset.clap;
+        if (demoMetricClap) {
+          demoMetricClap.textContent = preset.clap;
+          demoMetricClap.style.color = preset.clapColor || 'var(--color-accent)';
+        }
         if (demoFocusNote) demoFocusNote.innerHTML = preset.note;
 
         if (btnDemoGolf && btnDemoSkate) {
