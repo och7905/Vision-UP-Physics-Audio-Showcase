@@ -901,7 +901,10 @@
                   <button type="button" class="btn-ctrl-primary" id="btn-demo-golf" role="tab" aria-selected="true" style="min-height: 32px; padding: 4px 12px; font-size: var(--text-xs);">01 · 골프 (docs/golf.mp4)</button>
                   <button type="button" class="btn-ctrl" id="btn-demo-skate" role="tab" aria-selected="false" style="min-height: 32px; padding: 4px 12px; font-size: var(--text-xs);">02 · 스케이트보드 (docs/Skateboard.mp4)</button>
                 </div>
-                <button type="button" class="btn-ctrl" id="btn-demo-upload" style="min-height: 32px; padding: 4px 10px; font-size: var(--text-xs);">로컬 파일 열기</button>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button type="button" class="btn-ctrl-primary" id="btn-demo-speed" title="재생 속도 전환 (2.0x 기본 / 1.0x)" style="min-height: 32px; padding: 4px 10px; font-size: var(--text-xs);">2.0x 배속</button>
+                  <button type="button" class="btn-ctrl" id="btn-demo-upload" style="min-height: 32px; padding: 4px 10px; font-size: var(--text-xs);">로컬 파일 열기</button>
+                </div>
               </div>
 
               <!-- 시연 영상 플레이어 (docs/ 기본 연동 + 드래그앤드롭 지원) -->
@@ -1529,6 +1532,7 @@
         if (window.innerWidth <= 960) return;
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+        if (e.target && e.target.closest && e.target.closest('#video-placeholder, video, #slide-jump-menu')) return;
 
         const useHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
         const delta = useHorizontal ? e.deltaX : e.deltaY;
@@ -1550,7 +1554,21 @@
       const videoInput = document.getElementById('video-file-input');
       const btnDemoGolf = document.getElementById('btn-demo-golf');
       const btnDemoSkate = document.getElementById('btn-demo-skate');
+      const btnDemoSpeed = document.getElementById('btn-demo-speed');
       const btnDemoUpload = document.getElementById('btn-demo-upload');
+      let demoPlaybackRate = 2.0;
+
+      function applyDemoSpeed() {
+        if (videoPlayer) {
+          videoPlayer.defaultPlaybackRate = demoPlaybackRate;
+          videoPlayer.playbackRate = demoPlaybackRate;
+        }
+        if (btnDemoSpeed) {
+          const isFast = (demoPlaybackRate === 2.0);
+          btnDemoSpeed.textContent = isFast ? '2.0x 배속' : '1.0x 원속';
+          btnDemoSpeed.className = isFast ? 'btn-ctrl-primary' : 'btn-ctrl';
+        }
+      }
       const demoActiveLabel = document.getElementById('demo-active-label');
       const demoMetricSpec = document.getElementById('demo-metric-spec');
       const demoMetricEnergy = document.getElementById('demo-metric-energy');
@@ -1584,6 +1602,7 @@
         videoPlayer.pause();
         videoPlayer.src = preset.src;
         videoPlayer.currentTime = 0;
+        applyDemoSpeed();
         if (demoActiveLabel) demoActiveLabel.textContent = preset.label;
         if (demoMetricSpec) demoMetricSpec.textContent = preset.spec;
         if (demoMetricEnergy) demoMetricEnergy.textContent = preset.energy;
@@ -1617,8 +1636,21 @@
               btnDemoSkate.className = 'btn-ctrl';
               btnDemoSkate.setAttribute('aria-selected', 'false');
             }
+            applyDemoSpeed();
           }
         }
+      }
+
+      if (videoPlayer) {
+        applyDemoSpeed();
+        videoPlayer.addEventListener('loadedmetadata', applyDemoSpeed);
+      }
+
+      if (btnDemoSpeed) {
+        btnDemoSpeed.addEventListener('click', function () {
+          demoPlaybackRate = (demoPlaybackRate === 2.0) ? 1.0 : 2.0;
+          applyDemoSpeed();
+        });
       }
 
       if (btnDemoGolf) {
