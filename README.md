@@ -5,7 +5,7 @@
 
 > [!NOTE]
 > 본 저장소는 **소스 코드를 포함하지 않는 공식 쇼케이스·문서 아카이브(Showcase Repository)**입니다.  
-> 인터랙티브 웹 발표 자료(`발표자료.html`), 3단 비교 시연 영상(`docs/*.mp4`), 팀 및 오창현(팀장) 공식 최종 보고서 4종만을 엄선하여 수록합니다.
+> 인터랙티브 웹 발표 자료(`index.html`), 3단 비교 시연 영상(`docs/*.mp4`), 팀 및 오창현(팀장) 공식 최종 보고서 4종만을 엄선하여 수록합니다.
 
 - **웹 발표 자료 (GitHub Pages):** [https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/](https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/)
 - **초기 베이스라인 코드 저장소:** [https://github.com/KwonKkanu/Vision_up.git](https://github.com/KwonKkanu/Vision_up.git)
@@ -159,12 +159,12 @@
 ```text
 Vision-UP-Physics-Audio-Showcase/
 ├── README.md                                  # 프로젝트·팀·오창현 핵심 요약 쇼케이스 문서
-├── 발표자료.html                               # 인터랙티브 웹 발표 자료 (총 16슬라이드: 본편 12 + 부록 Q&A 4)
+├── index.html                                 # 인터랙티브 웹 발표 자료 (총 16슬라이드: 본편 12 + 부록 Q&A 4)
 ├── .gitignore / .gitattributes                # 쇼케이스 전용 Git 예외 및 개행 정책
 └── docs/
     ├── golf.mp4                               # 3단 대조 시연 영상 ① (골프)
     ├── Skateboard.mp4                         # 3단 대조 시연 영상 ② (스케이트보드)
-    ├── styles/                                # 발표자료.html 렌더링 필수 스타일시트 (다크·라이트 모드)
+    ├── styles/                                # index.html 렌더링 필수 스타일시트 (다크·라이트 모드)
     │   ├── style.css
     │   ├── tokens.css
     │   └── base.css
@@ -179,12 +179,12 @@ Vision-UP-Physics-Audio-Showcase/
         └── [붙임16] Vision-UP 진로탐색학점제 활동일지(첨부자료).pdf
 ```
 
-### 발표 자료 주요 조작 기능 (`발표자료.html`)
+### 발표 자료 주요 조작 기능 (`index.html`)
 * **화면 맞춤 & 빔프로젝터 대응:** 창/전체화면(`F`) 크기에 맞춘 자동 스케일링 및 다크 ↔ 고대비 라이트 모드 전환(`L` 또는 상단 버튼)
 * **발표 편의 기능:** 마우스 휠·방향키(`←`/`→`) 페이지 넘김, 본편(`01~12`)·부록(`13~16`) 목차 빠른 이동 메뉴(`M` 또는 상단 카운터 클릭), 다크·라이트 공통 마우스 호버 하이라이트, `Slide 11` `Space` 영상 재생/일시정지 및 슬라이드 이탈 시 자동 정지
 
 ### 필수 문서 바로가기 (보고서 4종 · 발표 자료 · 시연 영상)
-* **웹 발표 자료 (GitHub Pages):** [https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/](https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/) · [바로가기 HTML](./docs/최종%20제출용/Vision-UP-Physics-Audio-Showcase_바로가기.html) · [로컬 원본(`발표자료.html`)](./발표자료.html)
+* **웹 발표 자료 (GitHub Pages):** [https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/](https://och7905.github.io/Vision-UP-Physics-Audio-Showcase/) · [바로가기 HTML](./docs/최종%20제출용/Vision-UP-Physics-Audio-Showcase_바로가기.html) · [로컬 원본(`index.html`)](./index.html)
 * **발표 대본 · 큐카드:** [`전체_발표대본.html`](./docs/발표대본/전체_발표대본.html) · [`큐카드.html`](./docs/발표대본/큐카드.html)
 * **시연 영상 2종:** [`docs/golf.mp4`](./docs/golf.mp4) · [`docs/Skateboard.mp4`](./docs/Skateboard.mp4)
 * **보고서 1 (팀 최종결과보고서):** [`[붙임13] Vision-Up 진로탐색학점제 최종결과보고서(팀별).pdf`](./docs/최종%20제출용/%5B붙임13%5D%20Vision-Up%20진로탐색학점제%20최종결과보고서(팀별).pdf)
