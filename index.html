@@ -1581,7 +1581,9 @@
       function selectDemoPreset(key, autoPlay) {
         const preset = demoPresets[key];
         if (!preset || !videoPlayer) return;
+        videoPlayer.pause();
         videoPlayer.src = preset.src;
+        videoPlayer.currentTime = 0;
         if (demoActiveLabel) demoActiveLabel.textContent = preset.label;
         if (demoMetricSpec) demoMetricSpec.textContent = preset.spec;
         if (demoMetricEnergy) demoMetricEnergy.textContent = preset.energy;
@@ -1615,20 +1617,19 @@
               btnDemoSkate.className = 'btn-ctrl';
               btnDemoSkate.setAttribute('aria-selected', 'false');
             }
-            videoPlayer.play().catch(function () {});
           }
         }
       }
 
       if (btnDemoGolf) {
         btnDemoGolf.addEventListener('click', function () {
-          selectDemoPreset('golf', true);
+          selectDemoPreset('golf', false);
         });
       }
 
       if (btnDemoSkate) {
         btnDemoSkate.addEventListener('click', function () {
-          selectDemoPreset('skate', true);
+          selectDemoPreset('skate', false);
         });
       }
 
