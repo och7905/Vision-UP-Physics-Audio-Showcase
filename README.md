@@ -1,5 +1,7 @@
 # Vision-UP: 영상 속 물리적 단서 검증을 통한 자동 음향 생성 개선 연구
 
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey.svg)](./LICENSE)
+
 > **물리 수식·다변수 텐서·질량 물리 엔진 어댑터 기반 근거 있는 물리 사운드 생성 쇼케이스**  
 > **PAVAS 재구현(Stage 1+2)의 한계를 극복하고, 관측·수식 기반 정량 산출 및 경량 어댑터(Stage 3)를 통해 정밀한 물리 음향을 생성하는 `AIONE+` 팀의 연구 아카이브입니다.**
 
@@ -160,6 +162,7 @@
 
 ```text
 Vision-UP-Physics-Audio-Showcase/
+├── LICENSE                                    # CC BY-NC 4.0 라이선스 (저작자표시-비영리)
 ├── README.md                                  # 프로젝트·팀·오창현 핵심 요약 쇼케이스 문서
 ├── index.html                                 # 인터랙티브 웹 발표 자료 (총 16슬라이드: 본편 12 + 부록 Q&A 4)
 ├── .gitignore / .gitattributes                # 쇼케이스 전용 Git 예외 및 개행 정책
@@ -193,3 +196,15 @@ Vision-UP-Physics-Audio-Showcase/
 * **보고서 2 (팀·개인 주차별 활동내용):** [`[붙임14] Vision-UP 진로탐색학점제 주차별 활동내용(기말고사용).pdf`](./docs/최종%20제출용/%5B붙임14%5D%20Vision-UP%20진로탐색학점제%20주차별%20활동내용(기말고사용).pdf)
 * **보고서 3 (오창현 개인 최종보고서):** [`[붙임15] Vision-UP 진로탐색학점제 최종보고서(오창현).pdf`](./docs/최종%20제출용/%5B붙임15%5D%20Vision-UP%20진로탐색학점제%20최종보고서(오창현).pdf)
 * **보고서 4 (팀 활동일지 첨부자료):** [`[붙임16] Vision-UP 진로탐색학점제 활동일지(첨부자료).pdf`](./docs/최종%20제출용/%5B붙임16%5D%20Vision-UP%20진로탐색학점제%20활동일지(첨부자료).pdf)
+
+---
+
+## 8. 라이선스 (License)
+
+Copyright © 2026 **Team AIONE+ (오창현, 권관우, 장준혁)**
+
+본 저장소의 모든 발표 자료, 문서, 보고서 및 시연 영상은 **[Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/)** 라이선스에 따라 배포됩니다.
+
+- **허용 (Share & Adapt):** 출처(저작자 및 저장소 링크)를 명시하는 조건으로 비영리 목적의 복제·배포·공유 및 활용이 가능합니다.
+- **제한 (NonCommercial):** 영리 목적의 무단 사용은 허용되지 않습니다.
+- **전문 확인:** [LICENSE](./LICENSE)
